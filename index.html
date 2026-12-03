@@ -1673,6 +1673,216 @@
                 width: 100%;
             }
         }
+
+        /* ==========================================================
+           21st.dev component layer (ported to plain CSS for this static site)
+           - Glow Button ........ 21st.dev/@waleedkibhen/components/glow-button
+           - Spotlight cards .... 21st.dev/@mohammadshehadeh/components/feature-08
+           - Active accordion ... 21st.dev/@uiable/components/accordion-active-bg
+           Colors/fonts stay Rextoration's own (navy, orange CTA, Inter).
+           ========================================================== */
+
+        /* Glow Button: glare sweeps across on hover, soft press on click */
+        .nav-call,
+        .emergency-badge,
+        .submit-btn,
+        .yelp-btn,
+        .btn-ghost {
+            overflow: hidden;
+            isolation: isolate;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .nav-call,
+        .emergency-badge,
+        .submit-btn {
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.35),
+                inset 0 -2px 0 rgba(0, 0, 0, 0.12),
+                0 0 0 1px rgba(255, 107, 53, 0.35),
+                0 8px 30px rgba(255, 107, 53, 0.45);
+        }
+        .nav-call::after,
+        .emergency-badge::after,
+        .submit-btn::after,
+        .yelp-btn::after,
+        .btn-ghost::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+            transform: translateX(-120%);
+            transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+            pointer-events: none;
+        }
+        /* the floating call button stays position: fixed */
+        .nav-call, .submit-btn, .yelp-btn, .btn-ghost { position: relative; }
+        .submit-btn > span { position: relative; z-index: 1; }
+        .nav-call:hover::after,
+        .nav-call:focus-visible::after,
+        .emergency-badge:hover::after,
+        .emergency-badge:focus-visible::after,
+        .submit-btn:hover:not(:disabled)::after,
+        .submit-btn:focus-visible::after,
+        .yelp-btn:hover::after,
+        .yelp-btn:focus-visible::after,
+        .btn-ghost:hover::after,
+        .btn-ghost:focus-visible::after {
+            transform: translateX(120%);
+        }
+        .nav-call:hover,
+        .emergency-badge:hover,
+        .submit-btn:hover:not(:disabled) {
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.4),
+                inset 0 -2px 0 rgba(0, 0, 0, 0.12),
+                0 0 0 1px rgba(255, 107, 53, 0.6),
+                0 14px 44px rgba(255, 107, 53, 0.65);
+        }
+        .nav-call:active,
+        .emergency-badge:active,
+        .submit-btn:active:not(:disabled),
+        .yelp-btn:active,
+        .btn-ghost:active,
+        .phone-number:active {
+            transform: translateY(0) scale(0.97);
+            transition-duration: 0.1s;
+        }
+
+        /* Secondary CTA (ghost variant of the glow button) */
+        .hero-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+            animation: fadeInUp 0.8s ease-out 0.7s both;
+        }
+        .hero-actions .hero-note { animation: none; margin: 0; }
+        .btn-ghost {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            padding: 0.85rem 1.6rem;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(26, 31, 58, 0.55);
+            backdrop-filter: blur(10px);
+            color: var(--text-primary);
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 0.4px;
+            text-decoration: none;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .btn-ghost svg { width: 18px; height: 18px; transition: transform 0.2s ease; }
+        .btn-ghost:hover,
+        .btn-ghost:focus-visible {
+            border-color: rgba(255, 107, 53, 0.7);
+            box-shadow: 0 0 0 4px rgba(255, 107, 53, 0.12), 0 10px 30px rgba(255, 107, 53, 0.25);
+            transform: translateY(-2px);
+        }
+        .btn-ghost:hover svg { transform: translateX(3px); }
+
+        /* Spotlight service cards: line icons, corner marks, pointer-follow glow */
+        .services-grid { gap: 2.25rem; }
+        .service-card {
+            overflow: visible;
+            border-radius: 6px;
+            background:
+                radial-gradient(60% 90% at 20% 0%, rgba(255, 107, 53, 0.10), transparent 70%),
+                rgba(26, 31, 58, 0.72);
+        }
+        .service-card::before {
+            /* replaces the old orange top bar with the spotlight */
+            top: 0; left: 0; right: 0; bottom: 0;
+            width: auto; height: auto;
+            border-radius: inherit;
+            transform: none;
+            background: radial-gradient(circle 220px at var(--mx, 50%) var(--my, 0%), rgba(255, 107, 53, 0.16), transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+        .service-card:hover::before { transform: none; opacity: 1; }
+        .service-card:hover {
+            transform: translateY(-6px);
+            background:
+                radial-gradient(60% 90% at 20% 0%, rgba(255, 107, 53, 0.14), transparent 70%),
+                rgba(26, 31, 58, 0.85);
+        }
+        .service-card > * { position: relative; z-index: 1; }
+        .service-card .xmark {
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            z-index: 2;
+            pointer-events: none;
+            background:
+                linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat,
+                linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat;
+            color: rgba(168, 178, 199, 0.55);
+            transition: color 0.3s ease;
+        }
+        .service-card .xmark-tl { top: -7px; left: -7px; }
+        .service-card .xmark-br { bottom: -7px; right: -7px; }
+        .service-card:hover .xmark { color: var(--accent-orange); }
+        .service-icon {
+            font-size: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.8rem;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--accent-orange);
+            transition: border-color 0.3s ease, background 0.3s ease, transform 0.3s ease;
+        }
+        .service-icon svg { width: 26px; height: 26px; }
+        .service-card:hover .service-icon {
+            transform: none;
+            border-color: rgba(255, 107, 53, 0.5);
+            background: rgba(255, 107, 53, 0.10);
+        }
+
+        /* Active-background accordion for the FAQ */
+        .faq details {
+            border-radius: 10px;
+            background: rgba(26, 31, 58, 0.5);
+            transition: border-color 0.25s ease, background-color 0.25s ease;
+        }
+        .faq details:hover { border-color: rgba(255, 255, 255, 0.22); }
+        .faq details[open] {
+            border-color: rgba(255, 107, 53, 0.35);
+            background: rgba(255, 107, 53, 0.06);
+        }
+        .faq summary { font-size: 1.05rem; padding: 1.15rem 1.4rem; }
+        .faq summary::after {
+            content: '';
+            width: 9px;
+            height: 9px;
+            border-right: 2px solid currentColor;
+            border-bottom: 2px solid currentColor;
+            color: var(--text-secondary);
+            transform: translateY(-3px) rotate(45deg);
+            transition: transform 0.25s ease, color 0.25s ease;
+        }
+        .faq details[open] summary::after {
+            color: var(--accent-orange);
+            transform: translateY(2px) rotate(-135deg);
+        }
+        .faq details p { padding: 0 1.4rem 1.25rem; }
+        .faq details[open] p { animation: faqIn 0.3s ease both; }
+        @keyframes faqIn {
+            from { opacity: 0; transform: translateY(-4px); filter: blur(2px); }
+            to { opacity: 1; transform: none; filter: none; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .nav-call::after, .emergency-badge::after, .submit-btn::after,
+            .yelp-btn::after, .btn-ghost::after { display: none; }
+            .faq details[open] p { animation: none; }
+        }
     </style>
 </head>
 <body>
@@ -1757,7 +1967,13 @@
             </a>
         </div>
 
-        <p class="hero-note">Not an emergency? <a href="#quote">Request a free quote</a> and we'll get back to you fast.</p>
+        <div class="hero-actions">
+            <a href="#quote" class="btn-ghost">
+                Get a Free Quote
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <p class="hero-note">Not an emergency? We'll get back to you fast.</p>
+        </div>
     </section>
 
     <!-- Services Section -->
@@ -1766,32 +1982,38 @@
         <p class="section-sub">From the first call to final repairs — one certified team handles it all.</p>
         <div class="services-grid">
             <div class="service-card">
-                <div class="service-icon" aria-hidden="true">🔥</div>
+                <span class="xmark xmark-tl" aria-hidden="true"></span><span class="xmark xmark-br" aria-hidden="true"></span>
+                <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></div>
                 <h3>Fire &amp; Smoke Damage</h3>
                 <p>IICRC certified rapid response to fire emergencies with professional smoke damage restoration and odor removal.</p>
             </div>
             <div class="service-card">
-                <div class="service-icon" aria-hidden="true">💧</div>
+                <span class="xmark xmark-tl" aria-hidden="true"></span><span class="xmark xmark-br" aria-hidden="true"></span>
+                <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/></svg></div>
                 <h3>Water Extraction</h3>
                 <p>24/7 water damage response with industrial-grade extraction and structural drying equipment. Works with all home insurance.</p>
             </div>
             <div class="service-card">
-                <div class="service-icon" aria-hidden="true">🌊</div>
+                <span class="xmark xmark-tl" aria-hidden="true"></span><span class="xmark xmark-br" aria-hidden="true"></span>
+                <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg></div>
                 <h3>Flood &amp; Natural Disasters</h3>
                 <p>Expert recovery from floods and natural disasters with a 90 minute or less response time.</p>
             </div>
             <div class="service-card">
-                <div class="service-icon" aria-hidden="true">🦠</div>
+                <span class="xmark xmark-tl" aria-hidden="true"></span><span class="xmark xmark-br" aria-hidden="true"></span>
+                <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8.5" r="3"/><circle cx="16.5" cy="7" r="2"/><circle cx="15" cy="15.5" r="4"/><circle cx="6.5" cy="17" r="1.6"/><path d="M10.6 10.4l1.6 1.9"/></svg></div>
                 <h3>Mold Remediation</h3>
                 <p>Safe, thorough mold removal and antimicrobial treatment — stopping the spread and keeping your home healthy.</p>
             </div>
             <div class="service-card">
-                <div class="service-icon" aria-hidden="true">🧪</div>
+                <span class="xmark xmark-tl" aria-hidden="true"></span><span class="xmark xmark-br" aria-hidden="true"></span>
+                <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></div>
                 <h3>Sewage &amp; Biohazard Cleanup</h3>
                 <p>Professional cleanup and sanitizing of sewage backups and crawl-space contamination, handled quickly and safely.</p>
             </div>
             <div class="service-card">
-                <div class="service-icon" aria-hidden="true">🔧</div>
+                <span class="xmark xmark-tl" aria-hidden="true"></span><span class="xmark xmark-br" aria-hidden="true"></span>
+                <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
                 <h3>Complete Restoration</h3>
                 <p>Full-service restoration from emergency response through demolition, drying, drywall, and final repairs. Licensed, insured, and certified.</p>
             </div>
@@ -1977,7 +2199,7 @@
     <section class="faq reveal" aria-labelledby="faq-heading">
         <h2 class="section-heading" id="faq-heading">Common Questions</h2>
         <p class="section-sub">Quick answers when you need them most.</p>
-        <details>
+        <details open>
             <summary>How fast can you get here?</summary>
             <p>We answer 24/7 and target an on-site response of 90 minutes or less for emergencies in our service area. The sooner we start, the less the damage spreads.</p>
         </details>
@@ -2130,6 +2352,15 @@
         } else {
             revealEls.forEach(function (el) { el.classList.add('in'); });
         }
+
+        // Spotlight cards (21st.dev feature-08): the glow follows the pointer.
+        document.querySelectorAll('.service-card').forEach(function (card) {
+            card.addEventListener('pointermove', function (e) {
+                const r = card.getBoundingClientRect();
+                card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+                card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+            });
+        });
 
         // Gallery lightbox — click a photo to view it full-size with prev/next.
         (function () {
