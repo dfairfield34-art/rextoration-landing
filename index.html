@@ -1182,6 +1182,116 @@
             margin-top: 0.2rem;
         }
 
+        /* 3D testimonial marquee (port of 21st.dev "3D Testimonials").
+           Built by JS from the real .review-card elements above; the plain
+           grid stays as the fallback (no JS, reduced motion) and for screen readers. */
+        .t3d {
+            position: relative;
+            height: 560px;
+            overflow: hidden;
+            perspective: 300px;
+            border-radius: 20px;
+            margin-top: 0.5rem;
+        }
+        .t3d-tilt {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            height: 100%;
+            transform: translateX(-100px) translateY(0) translateZ(-100px) rotateX(20deg) rotateY(-10deg) rotateZ(20deg);
+        }
+        .t3d-col {
+            --duration: 40s;
+            --gap: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: var(--gap);
+            height: 140%;
+            overflow: hidden;
+        }
+        .t3d-track {
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+            justify-content: space-around;
+            gap: var(--gap);
+            animation: t3d-marquee-vertical var(--duration) linear infinite;
+        }
+        .t3d-col.is-reverse .t3d-track { animation-direction: reverse; }
+        .t3d:hover .t3d-track { animation-play-state: paused; }
+        @keyframes t3d-marquee-vertical {
+            from { transform: translateY(0); }
+            to { transform: translateY(calc(-100% - var(--gap))); }
+        }
+        .t3d-card {
+            width: 15rem;
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            padding: 1rem 1.1rem;
+            transition: border-color 0.3s ease;
+        }
+        .t3d-card:hover { border-color: rgba(255, 107, 53, 0.55); }
+        .t3d-head {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            margin-bottom: 0.6rem;
+        }
+        .t3d-avatar {
+            width: 2.25rem;
+            height: 2.25rem;
+            flex-shrink: 0;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            font-size: 0.85rem;
+            color: #fff;
+            background: linear-gradient(135deg, var(--accent-orange), var(--accent-red));
+        }
+        .t3d-name { font-weight: 700; font-size: 0.9rem; line-height: 1.2; }
+        .t3d-src { display: block; color: var(--text-secondary); font-size: 0.72rem; font-weight: 400; }
+        .t3d-stars { color: var(--accent-orange); letter-spacing: 2px; font-size: 0.85rem; }
+        .t3d-quote {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            line-height: 1.55;
+            margin-top: 0.35rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 6;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        /* Soft edges via mask, so the wall blends into any section background. */
+        .t3d {
+            -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent), linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+            -webkit-mask-composite: source-in;
+            mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent), linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+            mask-composite: intersect;
+        }
+        /* When the 3D wall is on, keep the plain grid for screen readers only. */
+        .reviews.has-3d .reviews-grid {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            clip-path: inset(50%);
+            white-space: nowrap;
+        }
+        @media (max-width: 700px) {
+            .t3d { height: 480px; }
+            .t3d-tilt { transform: translateX(-40px) translateZ(-100px) rotateX(20deg) rotateY(-10deg) rotateZ(20deg); }
+            .t3d-card { width: 12.5rem; }
+            .t3d-col:nth-child(n+3) { display: none; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .t3d { display: none; }
+        }
+
         /* Gallery */
         .gallery {
             padding: 4rem 5%;
@@ -2269,6 +2379,65 @@
                 submitBtn.querySelector('span').textContent = 'Get Free Quote';
             }
         });
+
+        // 3D testimonial marquee (port of 21st.dev "3D Testimonials").
+        // Uses only the real Yelp reviews already in .reviews-grid. No stock
+        // photos or demo names: avatars are the reviewer's initials.
+        (function () {
+            var section = document.querySelector('.reviews');
+            var grid = section && section.querySelector('.reviews-grid');
+            if (!grid || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            var reviews = Array.prototype.map.call(grid.querySelectorAll('.review-card'), function (card) {
+                var cite = card.querySelector('cite');
+                var src = cite.querySelector('span');
+                var name = cite.firstChild.textContent.trim();
+                return {
+                    name: name,
+                    src: src ? src.textContent.trim() : '',
+                    stars: card.querySelector('.stars').textContent.trim(),
+                    quote: card.querySelector('blockquote').textContent.trim(),
+                    initials: name.split(/\s+/).map(function (w) { return w.charAt(0); }).join('').slice(0, 2).toUpperCase()
+                };
+            });
+            if (reviews.length < 3) return; // not enough real reviews for a wall; keep the grid
+            function el(tag, cls, text) {
+                var n = document.createElement(tag);
+                if (cls) n.className = cls;
+                if (text) n.textContent = text;
+                return n;
+            }
+            function cardFor(r) {
+                var c = el('div', 't3d-card');
+                var head = el('div', 't3d-head');
+                head.appendChild(el('span', 't3d-avatar', r.initials));
+                var who = el('div', 't3d-name', r.name);
+                who.appendChild(el('span', 't3d-src', r.src));
+                head.appendChild(who);
+                c.appendChild(head);
+                c.appendChild(el('div', 't3d-stars', r.stars));
+                c.appendChild(el('p', 't3d-quote', r.quote));
+                return c;
+            }
+            var wall = el('div', 't3d');
+            wall.setAttribute('aria-hidden', 'true');
+            var tilt = el('div', 't3d-tilt');
+            var COLS = 4, REPEAT = 4;
+            for (var i = 0; i < COLS; i++) {
+                var col = el('div', 't3d-col' + (i % 2 ? ' is-reverse' : ''));
+                col.style.setProperty('--duration', (36 + i * 4) + 's');
+                // Each column starts at a different review so neighbours don't match.
+                var order = reviews.slice(i % reviews.length).concat(reviews.slice(0, i % reviews.length));
+                for (var k = 0; k < REPEAT; k++) {
+                    var track = el('div', 't3d-track');
+                    order.forEach(function (r) { track.appendChild(cardFor(r)); });
+                    col.appendChild(track);
+                }
+                tilt.appendChild(col);
+            }
+            wall.appendChild(tilt);
+            grid.parentNode.insertBefore(wall, grid.nextSibling);
+            section.classList.add('has-3d');
+        })();
     </script>
 </body>
 </html>
