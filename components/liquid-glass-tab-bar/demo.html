@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; img-src 'self' data: https:; object-src 'none'; base-uri 'self'">
+    <title>Liquid Glass Tab Bar demo | Rextoration</title>
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="liquid-glass-tab-bar.css">
+    <style>
+        body { margin: 0; font-family: Inter, system-ui, sans-serif; background: #0f1b2d; color: #fff; }
+        header, footer { padding: 20px 24px; max-width: 960px; margin: 0 auto; }
+        h1 { font-size: 1.4rem; margin: 0 0 6px; }
+        p { margin: 0; color: #c9d1dc; line-height: 1.5; }
+        .demo-box { height: clamp(240px, 50vw, 600px); min-height: 0; }
+        .status { text-align: center; padding: 16px; font-size: 1.1rem; }
+        .status strong { color: #ff7a1a; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Liquid Glass Tab Bar (demo only)</h1>
+        <p>Test page for the new component. It is not linked from the live site. Click a tab to see the glass lens slide over.</p>
+    </header>
+
+    <!-- The tab bar. Change data-labels to rename the three tabs. -->
+    <div class="demo-box" data-liquid-glass-tab-bar data-labels="Home,Services,Contact" data-default-index="0"></div>
+
+    <div class="status" aria-live="polite">Selected tab: <strong id="selected">Home</strong></div>
+
+    <footer>
+        <p>Rextoration · 24/7 response, on call anywhere in California.</p>
+    </footer>
+
+    <script src="liquid-glass-tab-bar.js"></script>
+    <script>
+        document.querySelector("[data-liquid-glass-tab-bar]").addEventListener("tabchange", function (e) {
+            document.getElementById("selected").textContent = e.detail.label;
+        });
+    </script>
+</body>
+</html>
