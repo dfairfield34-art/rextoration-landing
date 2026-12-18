@@ -29,6 +29,19 @@ A three-tab bar with a sliding "liquid glass" lens and a springy animation. It s
    <script src="/components/liquid-glass-tab-bar/liquid-glass-tab-bar.js"></script>
    ```
 
+## More options
+
+| Attribute | What it does | Example |
+|---|---|---|
+| `data-icons` | Pick the icons. Choices: `home`, `chart`, `people`, `drop`, `phone` | `data-icons="home,drop,phone"` |
+| `data-links` | What each tab does. `#top` scrolls up, `#some-id` scrolls to that section, `tel:` places a call (the lens springs back after) | `data-links="#top,#services-heading,tel:+14085284780"` |
+| `data-compact` | Shows only the bar, no big grey backdrop. Use it for a bottom bar | `data-compact` |
+| `class="lgt-theme-rex"` | Rextoration colors: navy glass, orange edge light, orange call icon | |
+
+## Where it's used on the site
+
+`index.html` shows it as a **phone-only bottom bar** (screens 768px wide or less): Home, Services, Call 24/7. On phones it replaces the floating "Call Now" button. On desktop nothing changes. To change it, search `index.html` for `mobile-tabbar`.
+
 ## React to a click (optional)
 
 ```html
@@ -44,6 +57,6 @@ Or start one from code: `LiquidGlassTabBar.mount(element, { labels: ["A","B","C"
 ## Good to know
 
 - Exactly three tabs. The icons (house, chart, people) are built in.
-- It brings its own grey background. On the site's navy sections it shows as a grey panel.
+- Without `data-compact` it brings its own big backdrop (grey, or navy with the Rextoration theme).
 - People who turn on "reduce motion" on their device get an instant switch with no spring.
 - The font is Inter, which the site already loads from Google Fonts (the site's CSP allows that).

@@ -8,7 +8,10 @@
   --gh:linear-gradient(rgba(28,36,44,.05) 0 2px,transparent 2px);
   --wash:linear-gradient(107deg,#c1cacc 33.333%,#99a1a5 50%,#71787f 66.667%);
   --sides:linear-gradient(90deg,#000 0 120px,transparent 175px calc(100% - 175px),#000 calc(100% - 120px));
-  background:#99a1a5;font-family:Inter,-apple-system,"SF Pro Text",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  /* theme colors (override these to restyle, see .lgt-theme-rex below) */
+  --lgt-page:#99a1a5;--lgt-pill:#0a0a0a;--lgt-ring:transparent;--lgt-icon:#4f4f4f;--lgt-icon-on:#fff;
+  --lgt-label:#fff;--lgt-fringe:rgba(70,120,255,.9);--lgt-haze:rgba(165,170,175,.85);--lgt-rim:rgba(236,240,242,.6);
+  background:var(--lgt-page);font-family:Inter,-apple-system,"SF Pro Text",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .lgt *{box-sizing:border-box;margin:0;padding:0}
 .lgt-stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
 /* every see-through surface paints the page background shifted by its own page offset (--x,--y) */
@@ -17,18 +20,18 @@
   var(--gh) calc(0px - var(--x,0px)) calc(138px - var(--y,0px))/1920px 255px,
   var(--wash) calc(-1920px - var(--x,0px)) calc(-1080px - var(--y,0px))/5760px 3240px no-repeat}
 .lgt-bg{position:absolute;left:-1920px;top:-1080px;width:5760px;height:3240px;--x:-1920px;--y:-1080px}
-.lgt .pill{position:absolute;left:330px;top:395px;width:1267px;height:292px;border-radius:146px;background:#0a0a0a;z-index:1;
-  box-shadow:0 40px 120px 4px rgba(28,34,42,.27),0 8px 24px -8px rgba(0,0,0,.16)}
+.lgt .pill{position:absolute;left:330px;top:395px;width:1267px;height:292px;border-radius:146px;background:var(--lgt-pill);z-index:1;
+  box-shadow:0 0 0 3px var(--lgt-ring),0 40px 120px 4px rgba(28,34,42,.27),0 8px 24px -8px rgba(0,0,0,.16)}
 .lgt .lens{position:absolute;top:338px;left:275px;width:490px;height:410px;border-radius:150px;z-index:2;
   box-shadow:0 18px 34px -16px rgba(10,14,20,.28)}
 .lgt .clip{position:absolute;inset:0;border-radius:150px;overflow:hidden;box-shadow:inset 0 0 16px 1px rgba(0,0,0,.07)}
 .lgt .glass{position:absolute;inset:0;--x:var(--L);--y:338px;
   --top:linear-gradient(rgba(0,0,0,.16) 0,rgba(0,0,0,.1) 57px,rgba(0,0,0,.1) 349px,rgba(255,255,255,.15) 410px)}
 .lgt .refr{position:absolute;top:0;left:55px;width:1267px;height:410px;border-radius:146px/205px;overflow:hidden}
-.lgt .wing{position:absolute;left:146px;right:146px;background:#0a0a0a}
+.lgt .wing{position:absolute;left:146px;right:146px;background:var(--lgt-pill)}
 .lgt .wing.t{top:0;height:60px}
 .lgt .wing.b{top:346px;bottom:0}
-.lgt .body{position:absolute;left:0;right:0;top:57px;height:292px;border-radius:146px;background:#0a0a0a}
+.lgt .body{position:absolute;left:0;right:0;top:57px;height:292px;border-radius:146px;background:var(--lgt-pill)}
 .lgt .band{position:absolute;left:87px;right:87px}
 .lgt .band.t{top:0;height:57px;border-radius:46px 46px 30px 30px/31px 31px 26px 26px;
   --x:calc(var(--L) + 87px);--y:338px;--top:linear-gradient(rgba(0,0,0,.16),rgba(0,0,0,.1))}
@@ -36,21 +39,38 @@
   --x:calc(var(--L) + 78px);--y:687px;--top:linear-gradient(rgba(0,0,0,.1),rgba(255,255,255,.15))}
 .lgt .lc{position:absolute;top:0;left:-55px;width:490px;height:410px}
 .lgt .fr{position:absolute;left:87px;right:87px;
-  box-shadow:inset 3px 0 2px -1px rgba(70,120,255,.9),inset -3px 0 2px -1px rgba(70,120,255,.9);
+  box-shadow:inset 3px 0 2px -1px var(--lgt-fringe),inset -3px 0 2px -1px var(--lgt-fringe);
   -webkit-mask:linear-gradient(90deg,#000 0 34px,transparent 56px calc(100% - 56px),#000 calc(100% - 34px));
   mask:linear-gradient(90deg,#000 0 34px,transparent 56px calc(100% - 56px),#000 calc(100% - 34px))}
 .lgt .fr.t{top:0;height:57px;border-radius:46px 46px 30px 30px/31px 31px 26px 26px}
 .lgt .fr.b{left:78px;right:78px;top:349px;height:61px;border-radius:26px 26px 0 0/22px 22px 0 0}
-.lgt .glow{position:absolute;inset:0;border-radius:150px;box-shadow:inset 0 0 40px 10px rgba(165,170,175,.85);
+.lgt .glow{position:absolute;inset:0;border-radius:150px;box-shadow:inset 0 0 40px 10px var(--lgt-haze);
   -webkit-mask:var(--sides);mask:var(--sides)}
 .lgt .rim{position:absolute;top:338px;left:275px;width:490px;height:410px;border-radius:150px;z-index:4;pointer-events:none;
-  box-shadow:inset 0 0 0 1.5px rgba(236,240,242,.6),inset 0 2px 1px -1px rgba(255,255,255,.95),inset 0 -2px 1px -1px rgba(255,255,255,.7)}
+  box-shadow:inset 0 0 0 1.5px var(--lgt-rim),inset 0 2px 1px -1px rgba(255,255,255,.95),inset 0 -2px 1px -1px rgba(255,255,255,.7)}
 .lgt .item{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent;position:absolute;top:504px;width:240px;margin-left:-120px;z-index:3;display:flex;flex-direction:column;align-items:center;
   transition:transform .32s cubic-bezier(.2,.8,.2,1)}
-.lgt .ic{height:72px;display:block;color:#4f4f4f;transition:color .24s ease,filter .24s ease}
-.lgt .lbl{margin-top:33px;font-size:35px;line-height:34px;font-weight:500;letter-spacing:-.01em;color:#fff;white-space:nowrap;opacity:0;transition:opacity .24s ease}
-.lgt .item:focus-visible .ic{outline:3px solid rgba(70,120,255,.9);outline-offset:10px;border-radius:12px}
+.lgt .ic{height:72px;display:block;color:var(--lgt-icon);transition:color .24s ease,filter .24s ease}
+.lgt .lbl{margin-top:33px;font-size:35px;line-height:34px;font-weight:500;letter-spacing:-.01em;color:var(--lgt-label);white-space:nowrap;opacity:0;transition:opacity .24s ease}
+.lgt .item:focus-visible .ic{outline:3px solid var(--lgt-fringe);outline-offset:10px;border-radius:12px}
 .lgt .item.on{transform:translateY(-34px)}
-.lgt .item.on .ic{color:#fff;filter:drop-shadow(0 0 3px rgba(255,255,255,.9)) drop-shadow(0 0 10px rgba(255,255,255,.45))}
+.lgt .item.on .ic{color:var(--lgt-icon-on);filter:drop-shadow(0 0 3px rgba(255,255,255,.9)) drop-shadow(0 0 10px rgba(255,255,255,.45))}
 .lgt .item.on .lbl{opacity:1}
 @media (prefers-reduced-motion: reduce){.lgt .item,.lgt .ic,.lgt .lbl{transition:none}}
+
+/* Compact: only the bar is shown (no big backdrop). The JS crops to the bar when this class is set. */
+.lgt.lgt-compact{height:100%;min-height:0;background:transparent;overflow:visible}
+.lgt.lgt-compact .lgt-bg{display:none}
+.lgt.lgt-compact .pill{box-shadow:0 0 0 3px var(--lgt-ring),0 18px 40px rgba(0,0,0,.45)}
+.lgt.lgt-compact .lbl{font-size:46px;line-height:46px;margin-top:22px;font-weight:600}
+.lgt.lgt-compact .item.on{transform:translateY(-30px)}
+
+/* Rextoration theme: navy glass, orange edge light, call tab always orange */
+.lgt.lgt-theme-rex{
+  --wash:linear-gradient(107deg,#2a3258 33.333%,#1A1F3A 50%,#0A0E27 66.667%);
+  --gv:linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px);
+  --gh:linear-gradient(rgba(255,255,255,.035) 0 2px,transparent 2px);
+  --lgt-page:#0A0E27;--lgt-pill:#070a1c;--lgt-ring:rgba(255,255,255,.1);--lgt-icon:#6f7a96;--lgt-icon-on:#fff;
+  --lgt-label:#fff;--lgt-fringe:rgba(255,107,53,.95);--lgt-haze:rgba(120,132,170,.55);--lgt-rim:rgba(255,255,255,.35)}
+.lgt.lgt-theme-rex .item.is-call .ic{color:#FF6B35}
+.lgt.lgt-theme-rex .item.is-call.on .ic{color:#FF6B35;filter:drop-shadow(0 0 4px rgba(255,107,53,.9)) drop-shadow(0 0 14px rgba(255,107,53,.5))}
