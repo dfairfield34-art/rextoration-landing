@@ -1,0 +1,13 @@
+/* Meteor Grid Background: fills its nearest positioned parent, never blocks clicks on the content over it. */
+.mg-root {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  /* Shown until the scene fades in, and all that shows without WebGL2 */
+  background-image: radial-gradient(60% 16% at 50% 16%, color-mix(in srgb, var(--mg-glow, #bb3414) 40%, transparent), transparent 75%);
+}
+.mg-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; opacity: 0; transition: opacity 1400ms; }
+.mg-canvas.is-ready { opacity: 1; }
+.mg-vignette { position: absolute; inset: 0; }
+@media (prefers-reduced-motion: reduce) { .mg-canvas { transition: none; } }
