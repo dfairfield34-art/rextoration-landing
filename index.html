@@ -1678,6 +1678,7 @@
     <link rel="stylesheet" href="components/liquid-glass-tab-bar/liquid-glass-tab-bar.css">
     <link rel="stylesheet" href="components/unmask-portal/unmask-portal.css">
     <link rel="stylesheet" href="components/closing-tiles/closing-tiles.css">
+    <link rel="stylesheet" href="components/meteor-grid/meteor-grid.css">
     <style>
         /* Hero mascot (Unmask Portal): Rex cracks open under the pointer to show the real crew. */
         .hero-portal {
@@ -1729,6 +1730,24 @@
             .hero .phone-number { padding: 1.2rem 1.8rem; }
             .hero-portal { width: 100%; max-width: 520px; margin: 0 0 0 auto; }
         }
+        /* Meteor grid behind the hero: full width, fades into the page below, content sits on top. */
+        .hero > .hero-bg {
+            left: calc(50% - 50vw);
+            right: calc(50% - 50vw);
+            z-index: 0;
+            -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 72%, transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 72%, transparent 100%);
+        }
+        .hero > .hero-copy, .hero > .hero-portal { position: relative; z-index: 1; }
+        /* A soft shade behind the headline so it stays readable when a light wave passes. */
+        .hero > .hero-bg::after {
+            content: ""; position: absolute; inset: 0; pointer-events: none;
+            background: radial-gradient(70% 60% at 50% 55%, rgba(7, 9, 24, 0.55), transparent 75%);
+        }
+        @media (min-width: 1024px) {
+            .hero > .hero-bg::after { background: linear-gradient(90deg, rgba(7, 9, 24, 0.6) 0%, rgba(7, 9, 24, 0.35) 45%, transparent 70%); }
+        }
+        .hero-copy p { text-shadow: 0 2px 18px rgba(4, 6, 18, 0.85); }
         /* Phones: the hint says tap, not move. */
         .hero-portal-hint .on-touch { display: none; }
         @media (hover: none) {
@@ -1813,6 +1832,10 @@
     <!-- Hero Section -->
     <main id="main">
     <section class="hero">
+        <div class="hero-bg" data-meteor-grid
+             data-background="#070918" data-block-color="#23283f" data-glow="#E9452B"
+             data-scan="#FF8C42" data-meteor="#FF3B1F" data-shard="#FF6B35"
+             data-bloom="0.45" data-vignette="0.5"></div>
         <div class="hero-copy">
         <p class="hero-eyebrow"><span class="pulse-dot" aria-hidden="true"></span>Serving All of California</p>
         <h1>Disaster Doesn't Wait.<br><span class="fire">Neither Do We.</span></h1>
@@ -2421,5 +2444,6 @@
     <script src="components/liquid-glass-tab-bar/liquid-glass-tab-bar.js" defer></script>
     <script src="components/unmask-portal/unmask-portal.js" defer></script>
     <script src="components/closing-tiles/closing-tiles.js" defer></script>
+    <script src="components/meteor-grid/meteor-grid.js" defer></script>
 </body>
 </html>
