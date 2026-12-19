@@ -1676,6 +1676,85 @@
         }
     </style>
     <link rel="stylesheet" href="components/liquid-glass-tab-bar/liquid-glass-tab-bar.css">
+    <link rel="stylesheet" href="components/unmask-portal/unmask-portal.css">
+    <link rel="stylesheet" href="components/closing-tiles/closing-tiles.css">
+    <link rel="stylesheet" href="components/meteor-grid/meteor-grid.css">
+    <style>
+        /* Hero mascot (Unmask Portal): Rex cracks open under the pointer to show the real crew. */
+        .hero-portal {
+            position: relative;
+            width: min(100%, 460px);
+            margin: 2.5rem auto 0;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+        .hero-portal-frame {
+            position: relative;
+            aspect-ratio: 4 / 5;
+            border-radius: 24px;
+            overflow: hidden;
+            background: #0A0E27;
+            border: 1px solid rgba(255, 107, 53, 0.35);
+            box-shadow: 0 30px 80px -24px rgba(0, 0, 0, 0.75), 0 0 60px -10px rgba(255, 107, 53, 0.35);
+        }
+        .hero-portal-frame > [data-unmask-portal] { position: absolute; inset: 0; }
+        .hero-portal-frame .up-fallback { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        .hero-portal-frame::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            pointer-events: none;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+        }
+        .hero-portal-hint {
+            margin: 0.9rem 0 0;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            color: var(--text-secondary);
+            text-align: center;
+        }
+        .hero-portal-hint strong { color: var(--accent-orange); }
+        @media (min-width: 1024px) {
+            .hero {
+                display: grid;
+                grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+                align-items: center;
+                gap: 3.5rem;
+                text-align: left;
+                padding-top: 3.5rem;
+            }
+            .hero h1 { font-size: clamp(3rem, 5.4vw, 5.6rem); }
+            .hero .trust-chips, .hero .phone-cta { justify-content: flex-start; }
+            .hero .phone-cta { gap: 1.25rem; }
+            .hero .phone-number { padding: 1.2rem 1.8rem; }
+            .hero-portal { width: 100%; max-width: 520px; margin: 0 0 0 auto; }
+        }
+        /* Meteor grid behind the hero: full width, fades into the page below, content sits on top. */
+        .hero > .hero-bg {
+            left: calc(50% - 50vw);
+            right: calc(50% - 50vw);
+            z-index: 0;
+            -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 72%, transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 72%, transparent 100%);
+        }
+        .hero > .hero-copy, .hero > .hero-portal { position: relative; z-index: 1; }
+        /* A soft shade behind the headline so it stays readable when a light wave passes. */
+        .hero > .hero-bg::after {
+            content: ""; position: absolute; inset: 0; pointer-events: none;
+            background: radial-gradient(70% 60% at 50% 55%, rgba(7, 9, 24, 0.55), transparent 75%);
+        }
+        @media (min-width: 1024px) {
+            .hero > .hero-bg::after { background: linear-gradient(90deg, rgba(7, 9, 24, 0.6) 0%, rgba(7, 9, 24, 0.35) 45%, transparent 70%); }
+        }
+        .hero-copy p { text-shadow: 0 2px 18px rgba(4, 6, 18, 0.85); }
+        /* Phones: the hint says tap, not move. */
+        .hero-portal-hint .on-touch { display: none; }
+        @media (hover: none) {
+            .hero-portal-hint .on-mouse { display: none; }
+            .hero-portal-hint .on-touch { display: inline; }
+        }
+    </style>
     <style>
         /* Phone-only bottom tab bar (Liquid Glass Tab Bar). Replaces the floating call button on phones. */
         .mobile-tabbar { display: none; }
@@ -1753,6 +1832,11 @@
     <!-- Hero Section -->
     <main id="main">
     <section class="hero">
+        <div class="hero-bg" data-meteor-grid
+             data-background="#070918" data-block-color="#23283f" data-glow="#E9452B"
+             data-scan="#FF8C42" data-meteor="#FF3B1F" data-shard="#FF6B35"
+             data-bloom="0.45" data-vignette="0.5"></div>
+        <div class="hero-copy">
         <p class="hero-eyebrow"><span class="pulse-dot" aria-hidden="true"></span>Serving All of California</p>
         <h1>Disaster Doesn't Wait.<br><span class="fire">Neither Do We.</span></h1>
         <p class="subtitle">Water &middot; Fire &middot; Smoke &middot; Flood &mdash; IICRC Certified</p>
@@ -1788,6 +1872,29 @@
         </div>
 
         <p class="hero-note">Not an emergency? <a href="#quote">Request a free quote</a> and we'll get back to you fast.</p>
+        </div>
+
+        <figure class="hero-portal">
+            <div class="hero-portal-frame">
+                <div data-unmask-portal
+                     data-mask="images/mascot-hero.jpg"
+                     data-reveal="images/crew-branded.jpg"
+                     data-alt="Rex, the Rextoration hazmat mascot. Move over him or tap to crack him open and see the real Rextoration crew underneath."
+                     data-glow="#FF6B35"
+                     data-background="#0A0E27"
+                     data-effect="hellfire"
+                     data-mask-title="Meet Rex"
+                     data-reveal-title="Meet the crew"
+                     data-title-color="#FFFFFF"
+                     data-title-color-end="#FF6B35"
+                     data-title-font="Inter"
+                     data-title-weight="900"
+                     data-vignette="0.9">
+                    <img class="up-fallback" src="images/mascot-hero.jpg" alt="" width="878" height="1100" fetchpriority="high">
+                </div>
+            </div>
+            <figcaption class="hero-portal-hint"><span class="on-mouse">Move over Rex</span><span class="on-touch">Tap Rex</span> to meet the <strong>real crew</strong> behind the suit.</figcaption>
+        </figure>
     </section>
 
     <!-- Services Section -->
@@ -2107,6 +2214,40 @@
             </a>
         </div>
     </section>
+
+    <!-- Closing: photo sphere + call button -->
+    <section class="ct" data-closing-tiles data-speed="1.3" data-boost="2.5" data-rows="10" data-fov="47" data-fill="0.9" aria-labelledby="closing-heading">
+        <div class="ct-field" aria-hidden="true">
+            <div class="ct-pivot">
+                <template class="ct-tiles">
+                    <img src="images/crew-branded.webp" alt="Branded, certified, on the job">
+                    <img src="images/van-wrap.webp" alt="The Rextoration response van">
+                    <img src="images/drying-system.webp" alt="Structural drying in progress">
+                    <img src="images/moisture-inspection.webp" alt="Moisture readings on every job">
+                    <img src="images/truck-wrap.webp" alt="Wrapped and ready to roll">
+                    <img src="images/mitigation-work.webp" alt="Mitigation done right">
+                    <img src="images/water-damage-crew.webp" alt="Tearing out water damage">
+                    <img src="images/contained-demo.webp" alt="Clean, contained demolition">
+                    <img src="images/moisture-mapping.webp" alt="Mapping the damage before repairs">
+                    <img src="images/mascot.webp" alt="Rex, ready for the next call">
+                </template>
+            </div>
+        </div>
+        <div class="ct-copy">
+            <p class="ct-eyebrow">24/7 response, on call anywhere in California</p>
+            <h2 class="ct-title" id="closing-heading">Let&rsquo;s restore yours.</h2>
+            <a class="ct-btn" href="tel:+14085284780" aria-label="Call Rextoration 24/7 at 408-528-4780">
+                <span class="ct-av" aria-hidden="true"><img src="images/mascot.webp" alt=""></span>
+                <span class="ct-text">
+                    <span class="ct-lab">Call 24/7
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 00-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg>
+                    </span>
+                    <span class="ct-sub">408.528.4780 &middot; Free estimates</span>
+                </span>
+            </a>
+            <p class="ct-alt">Central Valley: <a href="tel:+12095426261">209.542.6261</a></p>
+        </div>
+    </section>
     </main>
 
     <!-- Footer -->
@@ -2301,5 +2442,8 @@
         });
     </script>
     <script src="components/liquid-glass-tab-bar/liquid-glass-tab-bar.js" defer></script>
+    <script src="components/unmask-portal/unmask-portal.js" defer></script>
+    <script src="components/closing-tiles/closing-tiles.js" defer></script>
+    <script src="components/meteor-grid/meteor-grid.js" defer></script>
 </body>
 </html>

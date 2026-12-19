@@ -1,0 +1,37 @@
+/* Unmask Portal: layout for the plain-JS port. The script adds these elements itself. */
+.up-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.up-root.up-click { cursor: none; }
+.up-root .up-fallback,
+.up-root .up-canvas,
+.up-root .up-sparks {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.up-root .up-fallback { object-fit: contain; }
+.up-root .up-canvas { opacity: 0; transition: opacity 300ms; }
+.up-root .up-trigger {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.up-root .up-trigger:focus-visible { outline: 2px solid #FF6B35; outline-offset: -4px; }

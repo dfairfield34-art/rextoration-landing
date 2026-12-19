@@ -1,0 +1,156 @@
+/* Closing Tiles: photo sphere + call button. Colors use the Rextoration palette. */
+.ct {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100svh;
+  min-height: 560px;
+  max-height: 980px;
+  padding: 0 20px;
+  overflow: hidden;
+  background: #060818;
+  color: #fff;
+  isolation: isolate;
+}
+.ct-field {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  cursor: grab;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+  opacity: 0;
+  transition: opacity 700ms;
+}
+.ct.is-ready .ct-field { opacity: 1; }
+.ct-pivot { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
+.ct-tile {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #111;
+  cursor: pointer;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+.ct-tile img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; -webkit-user-select: none; user-select: none; }
+
+.ct-copy {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  text-align: center;
+  transition: opacity 300ms;
+}
+.ct.is-focus .ct-copy { opacity: 0; pointer-events: none; }
+.ct-eyebrow {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #FF6B35;
+}
+.ct-title {
+  margin: 0;
+  font-size: clamp(1.9rem, 4.6vw, 3.4rem);
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -1px;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 6px 30px rgba(0, 0, 0, 0.7);
+}
+
+/* The call button. The WebGL light (canvas.ct-fx) fades in on top of the gradient. */
+.ct-btn {
+  --h: min(clamp(80px, calc(3vw + 52px), 116px), calc((100vw - 40px) / 4.3));
+  --a: #FF7A45;
+  --b: #E9452B;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  height: var(--h);
+  padding: 0 calc(var(--h) * .515 - 8px) 0 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  text-decoration: none;
+  background: linear-gradient(180deg, var(--a) 0%, var(--a) 35%, var(--b) 100%);
+  box-shadow: inset 0 1px rgba(255, 255, 255, .45), inset 0 -3px 8px -2px rgba(20, 22, 40, .25), 0 14px 40px -12px rgba(255, 107, 53, .55);
+  transition: box-shadow .28s cubic-bezier(.4, 0, .2, 1), transform .28s cubic-bezier(.4, 0, .2, 1), --a .28s, --b .28s;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.ct-btn:hover { --a: #FF8A5A; --b: #F05532; }
+.ct-btn:active { transform: scale(.97); transition-duration: .12s; }
+.ct-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.ct-btn::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; pointer-events: none; box-shadow: inset 0 1px rgba(255, 255, 255, .45), inset 0 -3px 8px -2px rgba(20, 22, 40, .25); }
+.ct-btn > :not(.ct-fx) { position: relative; z-index: 2; }
+.ct-fx { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity .4s cubic-bezier(.22, 1, .36, 1); }
+.ct-btn.is-gl .ct-fx { opacity: 1; }
+.ct-av {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: calc(var(--h) - 16px);
+  height: calc(var(--h) - 16px);
+  overflow: hidden;
+  border-radius: 50%;
+  border: calc(var(--h) * .035) solid rgba(255, 255, 255, .85);
+  background: #0A0E27;
+  box-shadow: 0 1px 3px rgba(20, 22, 40, .3);
+}
+.ct-av img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
+.ct-text { display: grid; justify-items: start; gap: calc(var(--h) * .06); text-align: left; }
+.ct-lab {
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  white-space: nowrap;
+  font-size: round(calc(var(--h) * .27), 1px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -.01em;
+  color: #fff;
+}
+.ct-lab svg { width: .85em; height: .85em; flex: none; }
+.ct-sub { white-space: nowrap; font-size: min(16px, round(calc(var(--h) * .17), 1px)); font-weight: 600; line-height: 1.25; letter-spacing: .5px; color: rgba(255, 255, 255, .88); }
+.ct-alt { margin: 0; font-size: .95rem; color: #A8B2C7; text-shadow: 0 2px 12px rgba(0, 0, 0, .8); }
+.ct-alt a { color: #FF6B35; font-weight: 700; }
+
+@property --a { syntax: "<color>"; inherits: true; initial-value: #FF7A45; }
+@property --b { syntax: "<color>"; inherits: true; initial-value: #E9452B; }
+
+/* A tapped tile, shown large */
+.ct-focus {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: rgba(0, 0, 0, .72);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  cursor: zoom-out;
+}
+.ct-focus img { width: min(720px, 86vw); max-height: 72%; object-fit: contain; border-radius: 12px; box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .8); animation: ct-in .42s cubic-bezier(.22, 1, .36, 1) both; }
+.ct-focus p { margin: 0; font-size: 15px; font-weight: 600; color: #fff; animation: ct-in .42s cubic-bezier(.22, 1, .36, 1) .06s both; }
+@keyframes ct-in { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ct-field, .ct-copy, .ct-fx { transition: none; }
+  .ct-focus img, .ct-focus p { animation: none; }
+}
