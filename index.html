@@ -1676,9 +1676,8 @@
         }
     </style>
     <link rel="stylesheet" href="components/liquid-glass-tab-bar/liquid-glass-tab-bar.css">
-    <link rel="stylesheet" href="components/unmask-portal/unmask-portal.css">
     <link rel="stylesheet" href="components/closing-tiles/closing-tiles.css">
-    <link rel="stylesheet" href="components/meteor-grid/meteor-grid.css">
+    <link rel="stylesheet" href="components/rex-forge/rex-forge.css">
     <style>
         /* Hero mascot (Unmask Portal): Rex cracks open under the pointer to show the real crew. */
         .hero-portal {
@@ -1831,23 +1830,26 @@
 
     <!-- Hero Section -->
     <main id="main">
-    <section class="hero">
-        <div class="hero-bg" data-meteor-grid
-             data-background="#070918" data-block-color="#23283f" data-glow="#E9452B"
-             data-scan="#FF8C42" data-meteor="#FF3B1F" data-shard="#FF6B35"
-             data-bloom="0.45" data-vignette="0.5"></div>
-        <div class="hero-copy">
+    <section class="hero rf" data-rex-forge data-logo="header .logo" data-splash-sub="24/7 Emergency Restoration">
+        <div class="rf-light" aria-hidden="true"></div>
+        <script type="application/json" class="rf-data">{"wordmark": "REXTORATION", "defaultJob": "all", "dockEmpty": "Pick what happened to see your plan.", "steps": {"van": "Rolling out 24/7", "crew": "IICRC-certified tech on site", "inspect": "Moisture readings", "map": "Mapping the damage", "extract": "Water and flooring removal", "dry": "Structural drying", "contain": "Containment", "demo": "Mitigation and demo"}, "jobs": [{"id": "all", "title": ["Disaster", "doesn't wait.", "Neither do we."], "steps": []}, {"id": "water", "title": ["Water where", "it shouldn't be?", "We dry it right."], "plan": "Your water damage plan", "steps": ["van", "crew", "inspect", "extract", "map", "dry", "demo"]}, {"id": "fire", "title": ["Fire or", "smoke damage?", "We clear it out."], "plan": "Your fire and smoke plan", "steps": ["van", "crew", "contain", "demo"]}, {"id": "flood", "title": ["Storm or", "flood damage?", "We're already rolling."], "plan": "Your flood recovery plan", "steps": ["van", "crew", "extract", "inspect", "map", "dry", "demo"]}, {"id": "mold", "title": ["Found", "mold?", "We contain it safely."], "plan": "Your mold removal plan", "steps": ["van", "crew", "inspect", "map", "contain", "demo"]}, {"id": "sewage", "title": ["Sewage", "backup?", "We clean and sanitize."], "plan": "Your sewage cleanup plan", "steps": ["van", "crew", "contain", "extract", "demo"]}]}</script>
+
+        <div class="hero-copy rf-copy">
         <p class="hero-eyebrow"><span class="pulse-dot" aria-hidden="true"></span>Serving All of California</p>
-        <h1>Disaster Doesn't Wait.<br><span class="fire">Neither Do We.</span></h1>
+        <h1 class="rf-title" aria-live="polite"><span class="rf-line"><span class="rf-roll">Disaster</span></span><span class="rf-line"><span class="rf-roll">doesn't wait.</span></span><span class="rf-line fire"><span class="rf-roll">Neither do we.</span></span></h1>
         <p class="subtitle">Water &middot; Fire &middot; Smoke &middot; Flood &mdash; IICRC Certified</p>
         <p class="tagline">24/7 response, on call anywhere in California.</p>
 
-        <div class="trust-chips">
-            <span class="trust-chip"><span class="dot" aria-hidden="true"></span>IICRC Certified</span>
-            <span class="trust-chip"><span class="dot" aria-hidden="true"></span>Licensed &amp; Insured</span>
-            <span class="trust-chip"><span class="dot" aria-hidden="true"></span>24/7 Response Statewide</span>
-            <span class="trust-chip"><span class="dot" aria-hidden="true"></span>Works With All Insurance</span>
-            <span class="trust-chip"><span class="dot" aria-hidden="true"></span>Family Owned Since 2012</span>
+        <div class="rf-picker">
+            <p class="rf-picker-label" id="rf-picker-label">What happened?</p>
+            <div class="rf-tabs" role="tablist" aria-labelledby="rf-picker-label">
+                <button class="rf-tab" type="button" role="tab" data-job="all" aria-selected="true" aria-controls="rf-board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4"/><path d="M12 17h.01"/></svg><span>Any disaster</span></button>
+                <button class="rf-tab" type="button" role="tab" data-job="water" aria-selected="false" aria-controls="rf-board" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg><span>Water</span></button>
+                <button class="rf-tab" type="button" role="tab" data-job="fire" aria-selected="false" aria-controls="rf-board" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .3 1.8 1.2 2.8 2.5 3-1-2.5-.8-5.3 0-8z"/></svg><span>Fire &amp; smoke</span></button>
+                <button class="rf-tab" type="button" role="tab" data-job="flood" aria-selected="false" aria-controls="rf-board" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0"/><path d="M2 13c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0"/><path d="M2 18c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0"/></svg><span>Flood</span></button>
+                <button class="rf-tab" type="button" role="tab" data-job="mold" aria-selected="false" aria-controls="rf-board" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="8" r="2"/><circle cx="15" cy="16" r="3.5"/><circle cx="7" cy="17" r="1.5"/></svg><span>Mold</span></button>
+                <button class="rf-tab" type="button" role="tab" data-job="sewage" aria-selected="false" aria-controls="rf-board" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v6a4 4 0 0 0 4 4h12"/><path d="M16 10l4 4-4 4"/></svg><span>Sewage</span></button>
+            </div>
         </div>
 
         <div class="phone-cta">
@@ -1871,30 +1873,58 @@
             </a>
         </div>
 
-        <p class="hero-note">Not an emergency? <a href="#quote">Request a free quote</a> and we'll get back to you fast.</p>
+        <div class="trust-chips">
+            <span class="trust-chip"><span class="dot" aria-hidden="true"></span>IICRC Certified</span>
+            <span class="trust-chip"><span class="dot" aria-hidden="true"></span>Licensed &amp; Insured</span>
+            <span class="trust-chip"><span class="dot" aria-hidden="true"></span>24/7 Response Statewide</span>
+            <span class="trust-chip"><span class="dot" aria-hidden="true"></span>Works With All Insurance</span>
+            <span class="trust-chip"><span class="dot" aria-hidden="true"></span>Family Owned Since 2012</span>
         </div>
 
-        <figure class="hero-portal">
-            <div class="hero-portal-frame">
-                <div data-unmask-portal
-                     data-mask="images/mascot-hero.jpg"
-                     data-reveal="images/crew-branded.jpg"
-                     data-alt="Rex, the Rextoration hazmat mascot. Move over him or tap to crack him open and see the real Rextoration crew underneath."
-                     data-glow="#FF6B35"
-                     data-background="#0A0E27"
-                     data-effect="hellfire"
-                     data-mask-title="Meet Rex"
-                     data-reveal-title="Meet the crew"
-                     data-title-color="#FFFFFF"
-                     data-title-color-end="#FF6B35"
-                     data-title-font="Inter"
-                     data-title-weight="900"
-                     data-vignette="0.9">
-                    <img class="up-fallback" src="images/mascot-hero.jpg" alt="" width="878" height="1100" fetchpriority="high">
-                </div>
+                <p class="hero-note">Not an emergency? <a href="#quote">Request a free quote</a> and we'll get back to you fast.</p>
+        </div>
+
+        <div class="rf-bench">
+            <div class="rf-board is-browsing" id="rf-board" role="tabpanel" aria-label="Rextoration on the job: real photos of each step">
+                <figure class="rf-tile" data-step="crew">
+                    <picture><source srcset="images/crew-branded.webp" type="image/webp"><img src="images/crew-branded.jpg" alt="Rextoration technician in a branded company jacket on an emergency job" width="1120" height="1400" loading="eager"></picture>
+                    <figcaption><span class="rf-badge" aria-hidden="true"></span><span>IICRC-certified tech on site</span></figcaption>
+                </figure>
+                <figure class="rf-tile" data-step="inspect">
+                    <picture><source srcset="images/moisture-inspection.webp" type="image/webp"><img src="images/moisture-inspection.jpg" alt="Rextoration technician taking moisture readings on a wall" width="1200" height="1200" loading="lazy"></picture>
+                    <figcaption><span class="rf-badge" aria-hidden="true"></span><span>Moisture readings</span></figcaption>
+                </figure>
+                <figure class="rf-tile" data-step="van">
+                    <picture><source srcset="images/van-wrap.webp" type="image/webp"><img src="images/van-wrap.jpg" alt="Rextoration branded emergency response van" width="675" height="1200" loading="lazy"></picture>
+                    <figcaption><span class="rf-badge" aria-hidden="true"></span><span>Rolling out 24/7</span></figcaption>
+                </figure>
+                <figure class="rf-tile" data-step="dry">
+                    <picture><source srcset="images/drying-system.webp" type="image/webp"><img src="images/drying-system.jpg" alt="Rextoration branded structural drying tubes set up in a garage" width="1200" height="1200" loading="lazy"></picture>
+                    <figcaption><span class="rf-badge" aria-hidden="true"></span><span>Structural drying</span></figcaption>
+                </figure>
+                <figure class="rf-tile" data-step="extract">
+                    <picture><source srcset="images/water-damage-crew.webp" type="image/webp"><img src="images/water-damage-crew.jpg" alt="Rextoration technician removing water-damaged flooring with an air mover running" width="787" height="1400" loading="lazy"></picture>
+                    <figcaption><span class="rf-badge" aria-hidden="true"></span><span>Water and flooring removal</span></figcaption>
+                </figure>
+                <figure class="rf-tile" data-step="map">
+                    <picture><source srcset="images/moisture-mapping.webp" type="image/webp"><img src="images/moisture-mapping.jpg" alt="Floor marked with moisture mapping indicators during a water damage assessment" width="1200" height="1200" loading="lazy"></picture>
+                    <figcaption><span class="rf-badge" aria-hidden="true"></span><span>Mapping the damage</span></figcaption>
+                </figure>
+                <figure class="rf-tile" data-step="contain">
+                    <picture><source srcset="images/contained-demo.webp" type="image/webp"><img src="images/contained-demo.jpg" alt="Drywall demolition debris bagged on protective containment plastic" width="1120" height="1400" loading="lazy"></picture>
+                    <figcaption><span class="rf-badge" aria-hidden="true"></span><span>Containment</span></figcaption>
+                </figure>
+                <figure class="rf-tile" data-step="demo">
+                    <picture><source srcset="images/mitigation-work.webp" type="image/webp"><img src="images/mitigation-work.jpg" alt="Water damage mitigation and demolition work inside a home" width="1200" height="1200" loading="lazy"></picture>
+                    <figcaption><span class="rf-badge" aria-hidden="true"></span><span>Mitigation and demo</span></figcaption>
+                </figure>
             </div>
-            <figcaption class="hero-portal-hint"><span class="on-mouse">Move over Rex</span><span class="on-touch">Tap Rex</span> to meet the <strong>real crew</strong> behind the suit.</figcaption>
-        </figure>
+            <p class="rf-hint">Pick <strong>what happened</strong> to see how we handle it, step by step.</p>
+            <div class="rf-dock is-empty" aria-live="polite">
+                <div class="rf-dock-head"><p class="rf-dock-title">Pick what happened to see your plan.</p><span class="rf-dock-count"></span></div>
+                <ol class="rf-dock-list"></ol>
+            </div>
+        </div>
     </section>
 
     <!-- Services Section -->
@@ -2442,8 +2472,7 @@
         });
     </script>
     <script src="components/liquid-glass-tab-bar/liquid-glass-tab-bar.js" defer></script>
-    <script src="components/unmask-portal/unmask-portal.js" defer></script>
     <script src="components/closing-tiles/closing-tiles.js" defer></script>
-    <script src="components/meteor-grid/meteor-grid.js" defer></script>
+    <script src="components/rex-forge/rex-forge.js" defer></script>
 </body>
 </html>
