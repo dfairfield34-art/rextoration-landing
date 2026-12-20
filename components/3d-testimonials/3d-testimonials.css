@@ -1,6 +1,6 @@
 /*
  * 3D Testimonials — plain CSS port of the 21st.dev "3D testimonials" Marquee.
- * Four tilted columns of review cards scroll up and down. Pauses on hover/focus,
+ * Four tilted columns of review cards scroll up and down. Pauses on hover,
  * has a Pause button, and falls back to a plain grid when JavaScript is off or
  * the visitor has "reduce motion" turned on.
  */
@@ -54,8 +54,9 @@
     animation: t3d-up var(--t3d-duration) linear infinite;
 }
 .t3d-col.is-reverse .t3d-track { animation-direction: reverse; }
+/* No :focus-within here: the only focusable thing inside is the Pause/Play
+   button, and focus on it must not override its own Play state. */
 .t3d:hover .t3d-track,
-.t3d:focus-within .t3d-track,
 .t3d.is-paused .t3d-track { animation-play-state: paused; }
 
 @keyframes t3d-up {

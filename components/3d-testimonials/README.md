@@ -41,7 +41,7 @@ To add a review: copy one `<li>…</li>` block in `index.html`, change the name,
 ## Good to know
 
 - Speed: change `--t3d-duration` in the CSS (default `40s`; bigger = slower).
-- Stops on hover, on keyboard focus, or with the Pause button.
+- Stops on hover or with the Pause button (keyboard users can Tab to it).
 - If JavaScript is off, or the visitor has "reduce motion" on, the cards show as a plain readable grid instead.
 - Screen readers read the original list once; the scrolling copies are hidden from them.
 - Edges fade with a CSS mask, so it works on any background.
