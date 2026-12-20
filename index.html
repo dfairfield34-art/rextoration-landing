@@ -1676,6 +1676,9 @@
         }
     </style>
     <link rel="stylesheet" href="components/liquid-glass-tab-bar/liquid-glass-tab-bar.css">
+    <link rel="stylesheet" href="components/avatar/avatar.css">
+    <link rel="stylesheet" href="components/3d-testimonials/3d-testimonials.css">
+    <link rel="stylesheet" href="components/stats/stats.css">
     <style>
         /* Phone-only bottom tab bar (Liquid Glass Tab Bar). Replaces the floating call button on phones. */
         .mobile-tabbar { display: none; }
@@ -1883,6 +1886,44 @@
         </div>
     </section>
 
+    <!-- Stats (21st.dev stats-06 port, components/stats). Every number here is already stated elsewhere on this page. -->
+    <section class="rx-stats reveal" aria-labelledby="stats-heading">
+        <h2 class="section-heading" id="stats-heading">Rextoration by the Numbers</h2>
+        <p class="section-sub">Family owned, certified, and on call around the clock.</p>
+        <div class="rx-stats-grid">
+            <div class="rx-stat is-blue">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                <span class="rx-stat-value">2012</span>
+                <p class="rx-stat-label">Family owned since</p>
+                <p class="rx-stat-note">Founded by Rex in San Jose</p>
+            </div>
+            <div class="rx-stat is-green">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                <span class="rx-stat-value">IICRC</span>
+                <p class="rx-stat-label">Certified, licensed &amp; insured</p>
+            </div>
+            <div class="rx-stat is-orange is-tall">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span class="rx-stat-value">24/7</span>
+                <p class="rx-stat-label">On call anywhere in California</p>
+                <p class="rx-stat-note">A real person answers, day or night</p>
+                <div class="rx-stat-photo"><picture><source srcset="images/truck-wrap.webp" type="image/webp"><img src="images/truck-wrap.jpg" alt="Rextoration branded pickup truck ready for a call" loading="lazy" width="1200" height="900"></picture></div>
+            </div>
+            <div class="rx-stat is-gold">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <span class="rx-stat-value">4.4</span>
+                <p class="rx-stat-label">Yelp rating</p>
+                <p class="rx-stat-note">From 7 customer reviews</p>
+            </div>
+            <div class="rx-stat is-red">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>
+                <span class="rx-stat-value">All</span>
+                <p class="rx-stat-label">Home insurance carriers</p>
+                <p class="rx-stat-note">We document and work your claim</p>
+            </div>
+        </div>
+    </section>
+
     <!-- Reviews -->
     <section class="reviews reveal" aria-labelledby="reviews-heading">
         <h2 class="section-heading" id="reviews-heading">What Customers Say</h2>
@@ -1891,31 +1932,54 @@
         <div class="reviews-summary">
             <span class="score">4.4</span>
             <span class="stars" role="img" aria-label="4.4 out of 5 stars">★★★★½</span>
-            <span class="meta">7 reviews on Yelp</span>
+            <div class="rx-avatar-pill">
+                <div class="rx-avatar-stack" aria-hidden="true">
+                    <span class="rx-avatar"><span class="rx-avatar-fallback">A</span></span>
+                    <span class="rx-avatar is-blue"><span class="rx-avatar-fallback">A</span></span>
+                    <span class="rx-avatar is-green"><span class="rx-avatar-fallback">E</span></span>
+                    <span class="rx-avatar is-navy"><span class="rx-avatar-fallback">K</span></span>
+                </div>
+                <p><strong>7</strong> reviews on Yelp</p>
+            </div>
             <a class="yelp-btn" href="https://www.yelp.com/biz/rextoration-oakdale" target="_blank" rel="noopener noreferrer">Read All Reviews on Yelp</a>
         </div>
 
-        <div class="reviews-grid">
-            <article class="review-card">
-                <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
-                <blockquote>"These guys were 'Johnny on the spot' when the leak in our house happened. Not only that, they were thorough, knowledgeable, fast, and professional. … They assured us we'd be ok in an extremely unsure time … I would highly recommend them to friends and family alike."</blockquote>
-                <cite>Andrea A. <span>Yelp review · April 2026</span></cite>
-            </article>
-            <article class="review-card">
-                <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
-                <blockquote>"I contacted Rex regarding sewage leak in the crawl space. Rex and his team handled the job quickly and efficiently. Rex was great at communicating with me throughout the process. I would highly recommend Rextoration to anyone with a similar situation."</blockquote>
-                <cite>Angela O. <span>Yelp review · April 2026</span></cite>
-            </article>
-            <article class="review-card">
-                <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
-                <blockquote>"Rex came out right away and gave us the best price out of 3 other company's. Also was such an easy process he got out claim number from our insurance and he took care of the rest took a lot of stress off of us! Highly recommend"</blockquote>
-                <cite>Erik S. <span>Yelp review · April 2026</span></cite>
-            </article>
-            <article class="review-card">
-                <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
-                <blockquote>"I have worked with Rextoration for over 10 years … Any time we need water damage services we recommend this company. They have always provided good service at a good value."</blockquote>
-                <cite>Kenny P. <span>Yelp review · April 2026</span></cite>
-            </article>
+        <!-- 3D testimonials (21st.dev port, components/3d-testimonials). Without JS or with reduce-motion, the list shows as a plain grid. -->
+        <div class="t3d" data-t3d data-columns="4" data-repeat="3">
+            <ul class="t3d-list">
+                <li><article class="t3d-card">
+                    <div class="t3d-card-head">
+                        <span class="rx-avatar "><span class="rx-avatar-fallback" aria-hidden="true">A</span></span>
+                        <div class="t3d-card-who"><p class="t3d-card-name">Andrea A.</p><p class="t3d-card-src">Yelp review · April 2026</p></div>
+                    </div>
+                    <span class="t3d-card-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+                    <blockquote>"These guys were 'Johnny on the spot' when the leak in our house happened. Not only that, they were thorough, knowledgeable, fast, and professional. … They assured us we'd be ok in an extremely unsure time … I would highly recommend them to friends and family alike."</blockquote>
+                </article></li>
+                <li><article class="t3d-card">
+                    <div class="t3d-card-head">
+                        <span class="rx-avatar is-blue"><span class="rx-avatar-fallback" aria-hidden="true">A</span></span>
+                        <div class="t3d-card-who"><p class="t3d-card-name">Angela O.</p><p class="t3d-card-src">Yelp review · April 2026</p></div>
+                    </div>
+                    <span class="t3d-card-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+                    <blockquote>"I contacted Rex regarding sewage leak in the crawl space. Rex and his team handled the job quickly and efficiently. Rex was great at communicating with me throughout the process. I would highly recommend Rextoration to anyone with a similar situation."</blockquote>
+                </article></li>
+                <li><article class="t3d-card">
+                    <div class="t3d-card-head">
+                        <span class="rx-avatar is-green"><span class="rx-avatar-fallback" aria-hidden="true">E</span></span>
+                        <div class="t3d-card-who"><p class="t3d-card-name">Erik S.</p><p class="t3d-card-src">Yelp review · April 2026</p></div>
+                    </div>
+                    <span class="t3d-card-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+                    <blockquote>"Rex came out right away and gave us the best price out of 3 other company's. Also was such an easy process he got out claim number from our insurance and he took care of the rest took a lot of stress off of us! Highly recommend"</blockquote>
+                </article></li>
+                <li><article class="t3d-card">
+                    <div class="t3d-card-head">
+                        <span class="rx-avatar is-navy"><span class="rx-avatar-fallback" aria-hidden="true">K</span></span>
+                        <div class="t3d-card-who"><p class="t3d-card-name">Kenny P.</p><p class="t3d-card-src">Yelp review · April 2026</p></div>
+                    </div>
+                    <span class="t3d-card-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+                    <blockquote>"I have worked with Rextoration for over 10 years … Any time we need water damage services we recommend this company. They have always provided good service at a good value."</blockquote>
+                </article></li>
+            </ul>
         </div>
     </section>
 
@@ -2301,5 +2365,6 @@
         });
     </script>
     <script src="components/liquid-glass-tab-bar/liquid-glass-tab-bar.js" defer></script>
+    <script src="components/3d-testimonials/3d-testimonials.js" defer></script>
 </body>
 </html>

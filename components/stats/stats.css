@@ -1,0 +1,78 @@
+/*
+ * Stats — plain CSS port of the 21st.dev "stats-06" bento grid.
+ * Five tinted cards; the tall one on the right holds a photo.
+ * No JavaScript needed. Icons are inline Lucide SVGs (ISC license).
+ */
+.rx-stats {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 4rem 5%;
+}
+.rx-stats-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+@media (min-width: 640px) { .rx-stats-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 900px) { .rx-stats-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.rx-stat {
+    --tint: 43, 125, 233; /* r, g, b */
+    display: flex;
+    flex-direction: column;
+    padding: 1.75rem 1.5rem;
+    border: 1px solid rgba(var(--tint), 0.32);
+    border-radius: 14px;
+    background: rgba(var(--tint), 0.13);
+    overflow: hidden;
+}
+.rx-stat.is-green  { --tint: 127, 191, 63; }
+.rx-stat.is-orange { --tint: 255, 107, 53; }
+.rx-stat.is-gold   { --tint: 245, 184, 61; }
+.rx-stat.is-red    { --tint: 233, 69, 43; }
+
+.rx-stat svg {
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-bottom: 1.5rem;
+    fill: none;
+    stroke: rgb(var(--tint));
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.rx-stat-value {
+    font-size: clamp(2.5rem, 6vw, 3rem);
+    font-weight: 700;
+    line-height: 1;
+    color: #fff;
+}
+.rx-stat-label {
+    margin: 0.9rem 0 0;
+    font-size: 1.15rem;
+    color: rgba(255, 255, 255, 0.82);
+}
+.rx-stat-note {
+    margin: 0.35rem 0 0;
+    font-size: 0.85rem;
+    color: #A8B2C7;
+}
+
+/* Tall card with a photo at the bottom */
+.rx-stat.is-tall { padding-bottom: 0; }
+@media (min-width: 900px) {
+    .rx-stat.is-tall { grid-column: 3; grid-row: 1 / span 2; }
+}
+.rx-stat-photo {
+    margin: 1.5rem -1.5rem 0;
+    margin-top: auto;
+    padding-top: 1.5rem;
+}
+.rx-stat-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}

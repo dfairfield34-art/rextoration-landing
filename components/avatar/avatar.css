@@ -1,0 +1,70 @@
+/*
+ * Avatar — plain CSS port of the 21st.dev / shadcn Avatar (Radix) component.
+ * Round photo with a letter fallback. No React, nothing loaded from outside.
+ *
+ *   <span class="rx-avatar"><span class="rx-avatar-fallback">A</span></span>
+ *   <span class="rx-avatar"><img src="..." alt="..."></span>
+ *
+ * Avatar stack ("trusted by" pill):
+ *   <div class="rx-avatar-pill">
+ *     <div class="rx-avatar-stack"> ...rx-avatar... </div>
+ *     <p>Rated <strong>4.4</strong> on Yelp</p>
+ *   </div>
+ */
+.rx-avatar {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+    width: 2.5rem;
+    height: 2.5rem;
+    overflow: hidden;
+    border-radius: 9999px;
+}
+.rx-avatar img {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+.rx-avatar-fallback {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    border-radius: inherit;
+    background: linear-gradient(135deg, #FF6B35, #E9452B);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1;
+}
+.rx-avatar.is-blue .rx-avatar-fallback { background: linear-gradient(135deg, #2B7DE9, #1E5FD9); }
+.rx-avatar.is-green .rx-avatar-fallback { background: linear-gradient(135deg, #7FBF3F, #4f8f1f); }
+.rx-avatar.is-navy .rx-avatar-fallback { background: linear-gradient(135deg, #3a4370, #1A1F3A); }
+
+/* "Trusted by" pill with overlapping avatars */
+.rx-avatar-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3rem;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 9999px;
+    background: rgba(26, 31, 58, 0.85);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+.rx-avatar-stack { display: flex; }
+.rx-avatar-stack .rx-avatar {
+    width: 1.75rem;
+    height: 1.75rem;
+    box-shadow: 0 0 0 2px #1A1F3A;
+}
+.rx-avatar-stack .rx-avatar + .rx-avatar { margin-left: -0.45rem; }
+.rx-avatar-stack .rx-avatar-fallback { font-size: 0.7rem; }
+.rx-avatar-pill p {
+    margin: 0;
+    padding: 0 0.7rem 0 0.6rem;
+    font-size: 0.85rem;
+    color: #A8B2C7;
+}
+.rx-avatar-pill strong { color: #fff; font-weight: 700; }
