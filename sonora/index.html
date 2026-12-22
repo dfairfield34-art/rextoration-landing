@@ -3,21 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rextoration Mother Lode | 24/7 Water, Fire, Flood & Smoke Damage Restoration — Sonora & the Mother Lode</title>
-<meta name="description" content="24/7 emergency restoration across the Mother Lode. IICRC-certified water, fire, wildfire-smoke, flood & mold recovery in Sonora and the Gold Country — Tuolumne & Calaveras County. Licensed & insured. Call 209.542.6261.">
-<link rel="canonical" href="https://rextoration.info/sonora/">
+<title>Rextoration | 24/7 Restoration in Sonora &amp; the Mother Lode</title>
+<meta name="description" content="24/7 water, fire, wildfire-smoke, flood and mold restoration in Sonora and the Mother Lode. IICRC certified, licensed and insured. Call 209.542.6261.">
+<link rel="canonical" href="https://dfairfield34-art.github.io/rextoration-landing/sonora/">
 <meta name="theme-color" content="#0A0E27">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://rextoration.info/sonora/">
+<meta property="og:url" content="https://dfairfield34-art.github.io/rextoration-landing/sonora/">
 <meta property="og:title" content="Rextoration Mother Lode | 24/7 Restoration in Sonora & the Gold Country">
 <meta property="og:description" content="24/7 emergency restoration across the Mother Lode. IICRC-certified water, fire, wildfire-smoke, flood & mold recovery in Sonora and the Gold Country — Tuolumne & Calaveras County. Licensed & insured. Call 209.542.6261.">
-<meta property="og:image" content="https://rextoration.info/og-sonora.png">
+<meta property="og:image" content="https://dfairfield34-art.github.io/rextoration-landing/og-sonora.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://rextoration.info/og-sonora.png">
+<meta name="twitter:image" content="https://dfairfield34-art.github.io/rextoration-landing/og-sonora.png">
+<!-- Security: same rules as the main page (GitHub Pages cannot serve custom HTTP headers) -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; object-src 'none'; base-uri 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="industry.css">
@@ -63,6 +66,20 @@
     details.faq summary::after { content: "+"; font-family: var(--font-heading); font-size: 24px; color: var(--color-accent); transition: transform .3s; flex-shrink: 0; }
     details.faq[open] summary::after { transform: rotate(45deg); }
     details.faq summary:hover h3 { color: var(--color-accent-600); }
+    /* The nav link color was winning over the button color (dark text on gold) */
+    .nav a.btn-primary, .nav a.btn-primary:hover { color: var(--color-bg); }
+    .btn { font-size: 15px; min-height: 44px; padding: 10px 18px; }
+    footer a { display: inline-block; padding: 4px 0; }
+    .skip-link { position: absolute; top: -60px; left: 16px; z-index: 100; background: var(--color-accent); color: var(--color-bg); padding: 12px 20px; font-weight: 700; }
+    .skip-link:focus { top: 0; color: var(--color-bg); }
+    a:focus-visible, button:focus-visible, summary:focus-visible, .input:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+    #quoteForm label { display: block; margin-bottom: 5px; font-size: 14px; font-weight: 500; }
+    #quoteForm .input { min-height: 44px; font-size: 16px; }
+    .form-message { display: none; margin: 0; font-weight: 600; }
+    .form-message.show { display: block; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
     @media (max-width: 860px) {
       /* Hide the mascot art AND collapse the hero to one column. Hiding the art
          with display:none does not remove its grid track — the empty
@@ -89,12 +106,13 @@
     {
       "@context": "https://schema.org",
       "@type": "HomeAndConstructionBusiness",
-      "@id": "https://rextoration.info/sonora/#business",
+      "@id": "https://dfairfield34-art.github.io/rextoration-landing/sonora/#business",
       "name": "Rextoration — Sonora & the Mother Lode",
-      "url": "https://rextoration.info/sonora/",
+      "url": "https://dfairfield34-art.github.io/rextoration-landing/sonora/",
       "description": "24/7 emergency restoration across the Mother Lode — IICRC-certified water, fire, wildfire-smoke, flood and mold recovery in Sonora and the Gold Country, Tuolumne and Calaveras County.",
       "telephone": "+1-209-542-6261",
       "foundingDate": "2012",
+      "identifier": { "@type": "PropertyValue", "propertyID": "California Contractors State License Board (CSLB) license number", "value": "1139453" },
       "priceRange": "Free quotes",
       "geo": { "@type": "GeoCoordinates", "latitude": 37.9841, "longitude": -120.3819 },
       "areaServed": [
@@ -170,18 +188,20 @@
     </script>
 </head>
 <body>
-<sc-if value="{{ showEmergencyBar }}" hint-placeholder-val="{{ true }}">
+<a class="skip-link" href="#quote">Skip to free quote form</a>
+<aside aria-label="Emergency phone line">
   <a href="tel:+12095426261" style="background: var(--color-accent); color: var(--color-bg); display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 9px 20px; text-decoration: none; position: relative; z-index: 60;"><span aria-hidden="true" style="width: 8px; height: 8px; background: var(--color-bg); border-radius: 50%; animation: pulse 1.6s ease-in-out infinite;"></span><span>24/7 emergency line open — damage spreads by the minute. Tap to call 209.542.6261</span></a>
-</sc-if>
-<nav class="nav" style="padding-inline: max(clamp(20px, 5vw, 72px), calc((100% - 1200px) / 2 + clamp(20px, 5vw, 72px)));">
+</aside>
+<nav class="nav" aria-label="Primary" style="padding-inline: max(clamp(20px, 5vw, 72px), calc((100% - 1200px) / 2 + clamp(20px, 5vw, 72px)));">
   <span class="nav-brand" style="letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap;">Rextoration <span style="color: var(--color-accent); font-size: 12px; letter-spacing: 0.1em; vertical-align: 2px;">Mother Lode</span></span>
   <a href="#services" style="white-space: nowrap;">Services</a>
   <a href="#historic" style="white-space: nowrap;">Historic</a>
   <a href="#story" style="white-space: nowrap;">Our story</a>
   <a href="#reviews" style="white-space: nowrap;">Reviews</a>
   <a href="#areas" style="white-space: nowrap;">Areas</a>
-  <a href="tel:+12095426261" class="btn btn-primary" style="text-decoration: none; font-weight: 600;">Call 24/7</a>
+  <a href="tel:+12095426261" class="btn btn-primary" style="text-decoration: none; font-weight: 600; white-space: nowrap;">Call 24/7</a>
 </nav>
+<main id="main">
 <section style="position: relative; overflow: hidden;">
   <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; opacity: 0.45; background: repeating-linear-gradient(to right, var(--color-divider) 0 1px, transparent 1px 96px), repeating-linear-gradient(to bottom, var(--color-divider) 0 1px, transparent 1px 96px); animation: gridPan 40s linear infinite;"></div>
   <div id="hero-cross" aria-hidden="true" style="position: absolute; top: 16%; right: 7%; width: 240px; height: 240px; pointer-events: none; animation: crossSpin 90s linear infinite; color: color-mix(in srgb, var(--color-accent) 45%, transparent);">
@@ -194,7 +214,7 @@
   <div id="hero-grid" style="max-width: 1200px; margin: 0 auto; padding: clamp(64px, 10vh, 112px) clamp(20px, 5vw, 72px) 84px; position: relative; display: grid; grid-template-columns: minmax(0, 7fr) minmax(260px, 5fr); gap: 48px clamp(32px, 5vw, 80px); align-items: center;">
     <div>
       <div style="display: flex; align-items: center; gap: 20px; margin: 0 0 32px; animation: fadeUp .8s cubic-bezier(.22,1,.36,1) both;">
-        <span class="blueprint" style="display: block; background: #fff; padding: 6px; flex-shrink: 0;"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><img src="../images/rex-logo.png" alt="Rextoration — 24/7 emergency services, water removal specialist" style="display: block; width: 92px; height: auto;"></span>
+        <span class="blueprint" style="display: block; background: #fff; padding: 6px; flex-shrink: 0;"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><picture><source srcset="../images/rex-logo.webp" type="image/webp"><img src="../images/rex-logo.png" alt="Rextoration — 24/7 emergency services, water removal specialist" width="300" height="281" style="display: block; width: 92px; height: auto;"></picture></span>
         <p style="display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--color-accent); color: var(--color-accent); font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; padding: 6px 14px; margin: 0;">Mother Lode branch — coming soon · already on call 24/7</p>
       </div>
       <h1 style="font-family: var(--font-heading); font-weight: 600; font-size: clamp(48px, 6.5vw, 96px); line-height: 1.04; letter-spacing: 0.01em; text-transform: uppercase; margin: 0 0 0 -0.052em;">
@@ -214,7 +234,7 @@
     <div id="hero-art" style="perspective: 1000px; animation: fadeUp 1s cubic-bezier(.22,1,.36,1) .4s both;">
       <div style="animation: heroFloat 7s ease-in-out infinite;">
       <figure class="blueprint" data-tilt style="margin: 0; transform-style: preserve-3d; transition: transform .2s ease-out; box-shadow: 0 40px 80px -30px rgba(0,0,0,.7);">
-        <img src="../images/mascot-hero.jpg" alt="Rextoration hero in a yellow hazmat suit holding a moisture meter reading 99.9% inside a flooded, fire-damaged room" style="display: block; width: 100%; height: auto;">
+        <picture><source srcset="../images/mascot-hero.webp" type="image/webp"><img src="../images/mascot-hero.jpg" alt="Rextoration hero in a yellow hazmat suit holding a moisture meter reading 99.9% inside a flooded, fire-damaged room" width="878" height="1100" style="display: block; width: 100%; height: auto;"></picture>
         <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
         <figcaption style="position: absolute; left: 0; right: 0; bottom: 0; padding: 24px 16px 10px; background: linear-gradient(transparent, rgba(10,14,39,.85)); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; color: var(--color-accent); text-align: center;">Disaster doesn't stand a chance</figcaption>
       </figure>
@@ -235,7 +255,7 @@
 <section aria-label="Rextoration, by the numbers" style="background: var(--color-surface); padding: 68px 0; border-bottom: 1px solid var(--color-divider);">
   <div style="max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 72px);">
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 36px 24px;">
-      <div data-reveal style="--d: 0s;"><p style="font-family: var(--font-heading); font-weight: 600; font-size: clamp(36px, 3.8vw, 56px); line-height: 60px; margin: 0 0 0 -0.036em; color: var(--color-accent); font-feature-settings: 'tnum' 1;"><span data-count="90">90</span> min</p><p style="font-size: 13px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; color: color-mix(in srgb, var(--color-text) 60%, transparent); margin: 12px 0 0;">On-site response target</p></div>
+      <div data-reveal style="--d: 0s;"><p style="font-family: var(--font-heading); font-weight: 600; font-size: clamp(36px, 3.8vw, 56px); line-height: 60px; margin: 0 0 0 -0.036em; color: var(--color-accent); font-feature-settings: 'tnum' 1;">IICRC</p><p style="font-size: 13px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; color: color-mix(in srgb, var(--color-text) 60%, transparent); margin: 12px 0 0;">Certified, licensed &amp; insured</p></div>
       <div data-reveal style="--d: .1s;"><p style="font-family: var(--font-heading); font-weight: 600; font-size: clamp(36px, 3.8vw, 56px); line-height: 60px; margin: 0 0 0 -0.036em; color: var(--color-accent); font-feature-settings: 'tnum' 1;">24/7</p><p style="font-size: 13px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; color: color-mix(in srgb, var(--color-text) 60%, transparent); margin: 12px 0 0;">A real person answers, any hour</p></div>
       <div data-reveal style="--d: .2s;"><p style="font-family: var(--font-heading); font-weight: 600; font-size: clamp(36px, 3.8vw, 56px); line-height: 60px; margin: 0 0 0 -0.036em; color: var(--color-accent); font-feature-settings: 'tnum' 1;"><span data-count="2012">2012</span></p><p style="font-size: 13px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; color: color-mix(in srgb, var(--color-text) 60%, transparent); margin: 12px 0 0;">Family owned since</p></div>
       <div data-reveal style="--d: .3s;"><p style="font-family: var(--font-heading); font-weight: 600; font-size: clamp(36px, 3.8vw, 56px); line-height: 60px; margin: 0 0 0 -0.036em; color: var(--color-accent);">All</p><p style="font-size: 13px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; color: color-mix(in srgb, var(--color-text) 60%, transparent); margin: 12px 0 0;">Home insurance carriers</p></div>
@@ -316,7 +336,7 @@
     </div>
     <figure class="blueprint" style="margin: 0;">
       <div data-wipe data-reveal style="overflow: hidden;">
-        <img src="../images/crew-branded.jpg" alt="Crew photo" loading="lazy" style="width: 100%; aspect-ratio: 3 / 2; display: block; transform: scale(1.08); will-change: transform;">
+        <picture><source srcset="../images/crew-branded.webp" type="image/webp"><img src="../images/crew-branded.jpg" alt="Rextoration technician in a branded jacket on an emergency job" loading="lazy" width="1120" height="1400" style="width: 100%; height: auto; aspect-ratio: 3 / 2; display: block; object-fit: cover; transform: scale(1.08); will-change: transform;"></picture>
       </div>
       <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
     </figure>
@@ -340,7 +360,7 @@
       <span style="color: var(--color-accent); font-size: 20px; letter-spacing: 2px;">★★★★½</span>
       <a href="https://www.yelp.com/biz/rextoration-oakdale" target="_blank" rel="noopener" style="font-size: 14px;">7 reviews on Yelp →</a>
     </div>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: clamp(24px, 3vw, 48px);">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: clamp(24px, 3vw, 40px);">
       <figure class="blueprint svc" data-reveal style="margin: 0; padding: 24px; --d: 0s;">
         <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
         <span aria-hidden="true" style="color: var(--color-accent); letter-spacing: 2px; font-size: 14px;">★★★★★</span>
@@ -370,24 +390,24 @@
   <section style="padding: 60px 0;">
     <span data-reveal style="display: block; font-size: 13px; line-height: 12px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; color: var(--color-accent); margin: 0 0 12px;">On the job</span>
     <hr data-grow style="height: 1px; border: 0; margin: 0 0 36px; background: var(--color-divider);">
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: clamp(24px, 3vw, 40px);">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: clamp(24px, 3vw, 40px);">
       <figure class="blueprint" data-reveal style="margin: 0; --d: 0s;">
-        <img src="../images/van-wrap.jpg" alt="Van photo" loading="lazy" style="width: 100%; aspect-ratio: 4 / 3; display: block;">
+        <picture><source srcset="../images/van-wrap.webp" type="image/webp"><img src="../images/van-wrap.jpg" alt="Rextoration van with 24/7 emergency services wrap" loading="lazy" width="675" height="1200" style="width: 100%; height: auto; aspect-ratio: 4 / 3; display: block; object-fit: cover;"></picture>
         <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
         <figcaption style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; padding: 10px 2px 0; color: color-mix(in srgb, var(--color-text) 55%, transparent);">The Rextoration response van</figcaption>
       </figure>
       <figure class="blueprint" data-reveal style="margin: 0; --d: .08s;">
-        <img src="../images/drying-system.jpg" alt="Drying system" loading="lazy" style="width: 100%; aspect-ratio: 4 / 3; display: block;">
+        <picture><source srcset="../images/drying-system.webp" type="image/webp"><img src="../images/drying-system.jpg" alt="Rextoration drying tubes set up in a garage" loading="lazy" width="900" height="1200" style="width: 100%; height: auto; aspect-ratio: 4 / 3; display: block; object-fit: cover;"></picture>
         <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
         <figcaption style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; padding: 10px 2px 0; color: color-mix(in srgb, var(--color-text) 55%, transparent);">Structural drying in progress</figcaption>
       </figure>
       <figure class="blueprint" data-reveal style="margin: 0; --d: .16s;">
-        <img src="../images/moisture-inspection.jpg" alt="Moisture readings" loading="lazy" style="width: 100%; aspect-ratio: 4 / 3; display: block;">
+        <picture><source srcset="../images/moisture-inspection.webp" type="image/webp"><img src="../images/moisture-inspection.jpg" alt="Rextoration technician taking moisture readings on a wall" loading="lazy" width="900" height="1200" style="width: 100%; height: auto; aspect-ratio: 4 / 3; display: block; object-fit: cover;"></picture>
         <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
         <figcaption style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; padding: 10px 2px 0; color: color-mix(in srgb, var(--color-text) 55%, transparent);">Moisture readings on every job</figcaption>
       </figure>
       <figure class="blueprint" data-reveal style="margin: 0; --d: .24s;">
-        <img src="../images/water-damage-crew.jpg" alt="Crew at work" loading="lazy" style="width: 100%; aspect-ratio: 4 / 3; display: block;">
+        <picture><source srcset="../images/water-damage-crew.webp" type="image/webp"><img src="../images/water-damage-crew.jpg" alt="Rextoration technician removing water-damaged flooring" loading="lazy" width="787" height="1400" style="width: 100%; height: auto; aspect-ratio: 4 / 3; display: block; object-fit: cover;"></picture>
         <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
         <figcaption style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; padding: 10px 2px 0; color: color-mix(in srgb, var(--color-text) 55%, transparent);">Tearing out water damage</figcaption>
       </figure>
@@ -454,34 +474,33 @@
       </div>
       <div class="blueprint" data-reveal style="padding: 24px; display: grid; gap: 14px; --d: .1s;">
         <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-        <form id="quoteForm" action="https://formsubmit.co/Oakdalebud81@gmail.com" method="POST" style="display: grid; gap: 14px;">
+        <form id="quoteForm" data-quote-form action="https://formsubmit.co/Oakdalebud81@gmail.com" method="POST" style="display: grid; gap: 14px;">
           <input type="hidden" name="_subject" value="New Rextoration Mother Lode Quote Request">
           <input type="hidden" name="_template" value="table">
           <input type="hidden" name="_captcha" value="false">
           <input type="hidden" name="_next" value="https://dfairfield34-art.github.io/rextoration-landing/thanks.html">
           <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0">
-          <input class="input" type="text" name="name" placeholder="Your name" aria-label="Your name" autocomplete="name" required>
-          <input class="input" type="email" name="email" placeholder="Your email address" aria-label="Your email address" autocomplete="email" required>
-          <input class="input" type="tel" name="phone" placeholder="Your phone number" aria-label="Your phone number" autocomplete="tel" required>
-          <textarea class="input" name="message" placeholder="Describe your restoration needs" aria-label="Describe your restoration needs" required></textarea>
+          <div><label for="qName">Your name</label><input class="input" id="qName" type="text" name="name" autocomplete="name" required></div>
+          <div><label for="qPhone">Phone number</label><input class="input" id="qPhone" type="tel" name="phone" autocomplete="tel" required></div>
+          <div><label for="qCity">City or ZIP</label><input class="input" id="qCity" type="text" name="city_or_zip" autocomplete="postal-code" required></div>
+          <div><label for="qEmail">Email (optional)</label><input class="input" id="qEmail" type="email" name="email" autocomplete="email"></div>
+          <div><label for="qMessage">What happened?</label><textarea class="input" id="qMessage" name="message" placeholder="Water, fire, smoke, mold? Which rooms?" required></textarea></div>
           <button type="submit" class="btn btn-primary btn-block" style="font-weight: 600;">Get free quote</button>
-          <p id="formOk" role="status" style="display:none;margin:0;color:#7FBF3F;font-weight:600;">Thank you! We will contact you shortly.</p>
-          <p id="formErr" role="alert" style="display:none;margin:0;color:#ff6b6b;font-weight:600;">Something went wrong -- please call 209.542.6261.</p>
+          <p class="form-message" data-form-success role="status" style="color: #7FBF3F;">Thank you! We will contact you shortly.</p>
+          <p class="form-message" data-form-error role="alert" style="color: #FF8A80;">Something went wrong sending your request. Please call <a href="tel:+12095426261">209.542.6261</a>. We answer 24/7.</p>
         </form>
       </div>
     </div>
   </section>
+</div>
+</main>
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 72px);">
   <footer style="border-top: 1px solid var(--color-divider); display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; padding: 40px 0 56px; font-size: 13px; line-height: 22px; color: color-mix(in srgb, var(--color-text) 55%, transparent);">
-    <span>© 2026 Rextoration. All rights reserved. · Licensed, insured &amp; certified · Serving Sonora &amp; the Mother Lode</span>
+    <span>© 2026 Rextoration. All rights reserved. · CA Lic. #1139453 · Licensed, insured &amp; IICRC certified · Serving Sonora &amp; the Mother Lode</span>
     <span style="display: flex; gap: 20px;"><a href="https://www.instagram.com/rextoration1" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61565360009561" target="_blank" rel="noopener">Facebook</a><a href="../">Main site →</a></span>
     <span style="flex-basis: 100%;">Designed and Managed by <a href="https://twovalleyintelligence.com" target="_blank" rel="noopener noreferrer">Two Valley Intelligence</a></span>
   </footer>
 </div>
-
-
-
-</body>
-</html>
 <script>
   document.body.classList.add('anim');
   (function(){
@@ -499,13 +518,7 @@
     function onScroll(){if(!raf)raf=requestAnimationFrame(check);}
     addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll,{passive:true});check();setInterval(onScroll,500);
   })();
-  (function(){var f=document.getElementById('quoteForm');if(!f)return;
-    var ok=document.getElementById('formOk'),err=document.getElementById('formErr'),btn=f.querySelector('button[type=submit]');
-    f.addEventListener('submit',function(e){e.preventDefault();btn.disabled=true;btn.textContent='Sending...';ok.style.display=err.style.display='none';
-      fetch('https://formsubmit.co/ajax/Oakdalebud81@gmail.com',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)})
-      .then(function(r){if(!r.ok)throw 0;f.reset();ok.style.display='block';}).catch(function(){err.style.display='block';})
-      .finally(function(){btn.disabled=false;btn.textContent='Get free quote';});});
-  })();
 </script>
+<script src="../components/quote-form/quote-form.js" defer></script>
 </body>
 </html>
