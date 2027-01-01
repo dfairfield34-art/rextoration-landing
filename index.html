@@ -1953,6 +1953,15 @@
         .email-form > button,
         .email-form > p,
         .field-wide { grid-column: 1 / -1; }
+        /* Quote form: tap what happened instead of typing it */
+        .kinds { border: 0; margin: 0; padding: 0; min-width: 0; grid-column: 1 / -1; }
+        .kinds legend { padding: 0; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.95rem; }
+        .kinds-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+        #contactForm .kind { position: relative; display: block; margin: 0; }
+        .kind input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+        .kind span { display: flex; align-items: center; min-height: 44px; padding: 0 1rem; border: 2px solid rgba(168, 178, 199, 0.55); border-radius: 999px; font-size: 0.95rem; font-weight: 600; }
+        .kind input:checked + span { background: #C2321C; border-color: #FF8C5A; color: #fff; }
+        .kind input:focus-visible + span { outline: 3px solid #FF8C5A; outline-offset: 3px; }
         .field label { display: block; margin-bottom: 0.4rem; font-weight: 600; font-size: 0.95rem; }
         .field .optional { color: var(--text-secondary); font-weight: 400; }
         .email-input,
@@ -2449,13 +2458,24 @@
             <input type="hidden" name="_next" value="https://dfairfield34-art.github.io/rextoration-landing/thanks.html">
             <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
 
+            <fieldset class="kinds">
+                <legend>What happened?</legend>
+                <div class="kinds-row">
+                    <label class="kind"><input type="radio" name="damage_type" value="Water leak" required><span>Water leak</span></label>
+                    <label class="kind"><input type="radio" name="damage_type" value="Fire or smoke" required><span>Fire or smoke</span></label>
+                    <label class="kind"><input type="radio" name="damage_type" value="Flood or storm" required><span>Flood or storm</span></label>
+                    <label class="kind"><input type="radio" name="damage_type" value="Mold" required><span>Mold</span></label>
+                    <label class="kind"><input type="radio" name="damage_type" value="Sewage" required><span>Sewage</span></label>
+                    <label class="kind"><input type="radio" name="damage_type" value="Something else" required><span>Something else</span></label>
+                </div>
+            </fieldset>
             <div class="field">
                 <label for="nameInput">Your name</label>
                 <input type="text" name="name" class="email-input" id="nameInput" autocomplete="name" required>
             </div>
             <div class="field">
                 <label for="phoneInput">Phone number</label>
-                <input type="tel" name="phone" class="email-input" id="phoneInput" autocomplete="tel" required>
+                <input type="tel" name="phone" class="email-input" id="phoneInput" autocomplete="tel" pattern="(\D*\d){10,15}\D*" title="Please enter a 10-digit phone number, area code first." required>
             </div>
             <div class="field">
                 <label for="cityInput">City or ZIP</label>
@@ -2466,8 +2486,8 @@
                 <input type="email" name="email" class="email-input" id="emailInput" autocomplete="email">
             </div>
             <div class="field field-wide">
-                <label for="messageInput">What happened?</label>
-                <textarea name="message" class="message-input" id="messageInput" rows="4" placeholder="Water, fire, smoke, mold? Which rooms?" required></textarea>
+                <label for="messageInput">Anything else we should know? <span class="optional">(optional)</span></label>
+                <textarea name="message" class="message-input" id="messageInput" rows="3" placeholder="Which rooms? When did it start?"></textarea>
             </div>
             <button type="submit" class="submit-btn" id="submitBtn">
                 <span>Get Free Quote</span>
@@ -2500,7 +2520,7 @@
 
     <!-- Footer -->
     <footer>
-        <p>&copy; 2026 Rextoration. All rights reserved.</p>
+        <p>&copy; 2027 Rextoration. All rights reserved.</p>
         <p>CA Lic. #1139453 | Licensed, Insured &amp; IICRC Certified | Serving All of California</p>
         <p style="margin-top: 1rem;">Designed and Managed by <a href="https://twovalleyintelligence.com" target="_blank" rel="noopener noreferrer">Two Valley Intelligence</a></p>
     </footer>

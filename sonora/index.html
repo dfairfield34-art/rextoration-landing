@@ -74,6 +74,15 @@
     .skip-link:focus { top: 0; color: var(--color-bg); }
     a:focus-visible, button:focus-visible, summary:focus-visible, .input:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
     #quoteForm label { display: block; margin-bottom: 5px; font-size: 14px; font-weight: 500; }
+    /* Quote form: tap what happened instead of typing it */
+    .kinds { border: 0; margin: 0; padding: 0; min-width: 0; grid-column: 1 / -1; }
+    .kinds legend { padding: 0; margin-bottom: 0.5rem; font-weight: 500; font-size: 14px; }
+    .kinds-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    #quoteForm .kind { position: relative; display: block; margin: 0; }
+    .kind input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+    .kind span { display: flex; align-items: center; min-height: 44px; padding: 0 1rem; border: 2px solid rgba(168, 178, 199, 0.55); border-radius: 999px; font-size: 0.95rem; font-weight: 600; }
+    .kind input:checked + span { background: #C2321C; border-color: #FF8C5A; color: #fff; }
+    .kind input:focus-visible + span { outline: 3px solid #FF8C5A; outline-offset: 3px; }
     #quoteForm .input { min-height: 44px; font-size: 16px; }
     .form-message { display: none; margin: 0; font-weight: 600; }
     .form-message.show { display: block; }
@@ -480,11 +489,22 @@
           <input type="hidden" name="_captcha" value="false">
           <input type="hidden" name="_next" value="https://dfairfield34-art.github.io/rextoration-landing/thanks.html">
           <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0">
+          <fieldset class="kinds">
+            <legend>What happened?</legend>
+            <div class="kinds-row">
+              <label class="kind"><input type="radio" name="damage_type" value="Water leak" required><span>Water leak</span></label>
+              <label class="kind"><input type="radio" name="damage_type" value="Fire or smoke" required><span>Fire or smoke</span></label>
+              <label class="kind"><input type="radio" name="damage_type" value="Flood or storm" required><span>Flood or storm</span></label>
+              <label class="kind"><input type="radio" name="damage_type" value="Mold" required><span>Mold</span></label>
+              <label class="kind"><input type="radio" name="damage_type" value="Sewage" required><span>Sewage</span></label>
+              <label class="kind"><input type="radio" name="damage_type" value="Something else" required><span>Something else</span></label>
+            </div>
+          </fieldset>
           <div><label for="qName">Your name</label><input class="input" id="qName" type="text" name="name" autocomplete="name" required></div>
-          <div><label for="qPhone">Phone number</label><input class="input" id="qPhone" type="tel" name="phone" autocomplete="tel" required></div>
+          <div><label for="qPhone">Phone number</label><input class="input" id="qPhone" type="tel" name="phone" autocomplete="tel" pattern="(\D*\d){10,15}\D*" title="Please enter a 10-digit phone number, area code first." required></div>
           <div><label for="qCity">City or ZIP</label><input class="input" id="qCity" type="text" name="city_or_zip" autocomplete="postal-code" required></div>
           <div><label for="qEmail">Email (optional)</label><input class="input" id="qEmail" type="email" name="email" autocomplete="email"></div>
-          <div><label for="qMessage">What happened?</label><textarea class="input" id="qMessage" name="message" placeholder="Water, fire, smoke, mold? Which rooms?" required></textarea></div>
+          <div><label for="qMessage">Anything else we should know? (optional)</label><textarea class="input" id="qMessage" name="message" placeholder="Which rooms? When did it start?"></textarea></div>
           <button type="submit" class="btn btn-primary btn-block" style="font-weight: 600;">Get free quote</button>
           <p class="form-message" data-form-success role="status" style="color: #7FBF3F;">Thank you! We will contact you shortly.</p>
           <p class="form-message" data-form-error role="alert" style="color: #FF8A80;">Something went wrong sending your request. Please call <a href="tel:+12095426261">209.542.6261</a>. We answer 24/7.</p>
@@ -496,7 +516,7 @@
 </main>
 <div style="max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 72px);">
   <footer style="border-top: 1px solid var(--color-divider); display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; padding: 40px 0 56px; font-size: 13px; line-height: 22px; color: color-mix(in srgb, var(--color-text) 55%, transparent);">
-    <span>© 2026 Rextoration. All rights reserved. · CA Lic. #1139453 · Licensed, insured &amp; IICRC certified · Serving Sonora &amp; the Mother Lode</span>
+    <span>© 2027 Rextoration. All rights reserved. · CA Lic. #1139453 · Licensed, insured &amp; IICRC certified · Serving Sonora &amp; the Mother Lode</span>
     <span style="display: flex; gap: 20px;"><a href="https://www.instagram.com/rextoration1" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61565360009561" target="_blank" rel="noopener">Facebook</a><a href="../">Main site →</a></span>
     <span style="flex-basis: 100%;">Designed and Managed by <a href="https://twovalleyintelligence.com" target="_blank" rel="noopener noreferrer">Two Valley Intelligence</a></span>
   </footer>
