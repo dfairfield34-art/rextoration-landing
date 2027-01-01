@@ -24,15 +24,24 @@
     <meta name="twitter:image" content="https://dfairfield34-art.github.io/rextoration-landing/og-image.png">
 
     <!-- Security: CSP via meta (GitHub Pages cannot serve custom HTTP headers) -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; object-src 'none'; base-uri 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; object-src 'none'; base-uri 'self'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
 
     <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet"></noscript>
+    <!-- Inter font, served from this site. "optional" = text never jumps: a slow first visit
+         keeps the phone's own font, and later visits use Inter from the cache. -->
+    <link rel="preload" as="font" type="font/woff2" href="fonts/inter-300.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="fonts/inter-400.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="fonts/inter-600.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="fonts/inter-700.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="fonts/inter-900.woff2" crossorigin>
+    <style>
+        @font-face { font-family: 'Inter'; font-weight: 300; font-style: normal; font-display: optional; src: url('fonts/inter-300.woff2') format('woff2'); }
+        @font-face { font-family: 'Inter'; font-weight: 400; font-style: normal; font-display: optional; src: url('fonts/inter-400.woff2') format('woff2'); }
+        @font-face { font-family: 'Inter'; font-weight: 600; font-style: normal; font-display: optional; src: url('fonts/inter-600.woff2') format('woff2'); }
+        @font-face { font-family: 'Inter'; font-weight: 700; font-style: normal; font-display: optional; src: url('fonts/inter-700.woff2') format('woff2'); }
+        @font-face { font-family: 'Inter'; font-weight: 900; font-style: normal; font-display: optional; src: url('fonts/inter-900.woff2') format('woff2'); }
+    </style>
 
     <!-- Icons & PWA -->
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -511,7 +520,8 @@
             content: '';
             position: absolute;
             top: 0;
-            left: -100%;
+            left: 0;
+            transform: translateX(-100%);
             width: 100%;
             height: 100%;
             background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
@@ -519,8 +529,8 @@
         }
 
         @keyframes shimmer {
-            0%, 100% { left: -100%; }
-            50% { left: 100%; }
+            0%, 100% { transform: translateX(-100%); }
+            50% { transform: translateX(100%); }
         }
 
         .emergency-badge:hover,
